@@ -13,12 +13,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="style.css?v=3.1">
+<link rel="stylesheet" href="credentials.css?v=3.1">
+<link rel="stylesheet" href="assistant.css?v=3.1">
 <script>try{const t=localStorage.getItem('portfolio-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to content</a>
+<a class="skip" href="#experience">Skip to content</a>
 
 <header class="topbar" id="topbar">
   <a class="brand" href="#top" aria-label="Mehdi Alizadeh, back to top">
@@ -26,8 +27,8 @@
     <span class="brand-name">Mehdi Alizadeh</span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#work">Work</a>
     <a href="#experience">Experience</a>
+    <a href="#work">Work</a>
     <a href="#education">Education</a>
     <a href="#resume">Resume</a>
     <a href="#contact">Contact</a>
@@ -51,9 +52,9 @@
       <span class="h1-row"><em>useful</em></span>
       <span class="h1-row">intelligence<span class="dot">.</span></span>
     </h1>
-    <p class="lede reveal">I build data pipelines, data-quality systems and AI-assisted tools that people can trust. Four years at Société Générale through a work-study apprenticeship — from KYC data quality to big data engineering on Databricks.</p>
+    <p class="lede reveal">I build data pipelines, data-quality systems and AI-assisted tools that people can trust. Four years at Société Générale, one of Europe’s largest banks — from KYC data quality to big data engineering on Databricks.</p>
     <div class="cta reveal">
-      <a class="btn btn-primary" href="#work">See my work <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="#experience">See my work <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="resume.pdf" download="Mehdi-Alizadeh-Resume.pdf">Resume <span aria-hidden="true">↓</span></a>
     </div>
     <p class="auth reveal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>U.S. citizen · Authorized to work in the U.S. without sponsorship</p>
@@ -71,168 +72,114 @@
       <img class="portrait" src="assets/portrait-mehdi-accueil.webp" alt="" width="1080" height="1044" fetchpriority="high">
     </div>
     <div class="chip chip-a"><span>PySpark</span><b>Delta Lake</b></div>
-    <div class="chip chip-b"><span>605</span><b>checks · ~5 min</b></div>
+    <div class="chip chip-b"><span>EN · FR</span><b>Bilingual</b></div>
   </div>
 </section>
 
 <!-- ============ PROOF ============ -->
 <section class="proof" aria-label="Highlights">
   <div class="proof-grid">
-    <div class="stat reveal"><b data-count="4">4</b><span>yrs</span><p>Work-study apprenticeship at Société Générale</p></div>
-    <div class="stat reveal"><b data-count="605">605</b><p>Data-quality checks run across five synthetic scenarios in about five minutes</p></div>
-    <div class="stat reveal"><b data-count="142">142</b><p>Test anomalies classified with business rules and a data dictionary</p></div>
-    <div class="stat reveal"><b data-count="10">10</b><span>%+</span><p>Fewer missing country-of-birth entries for key KYC account parties</p></div>
+    <div class="stat reveal"><b data-count="4">4</b><span>yrs</span><p>at Société Générale, a global bank — data quality, analytics, big data and AI</p></div>
+    <div class="stat reveal"><b data-count="3">3</b><span>roles</span><p>KYC data quality → HR data analysis → big data engineering</p></div>
+    <div class="stat reveal"><b data-count="10">10</b><span>%+</span><p>fewer missing country-of-birth entries for key KYC account parties</p></div>
+    <div class="stat reveal"><b data-count="3">3</b><span>countries</span><p>studied engineering and AI in France, Thailand and the U.S.</p></div>
   </div>
-  <div class="marquee" aria-label="Tools I work with">
-    <div class="marquee-track">
-      <span>Databricks</span><span>AWS</span><span>PySpark</span><span>Delta Lake</span><span>Lakeflow</span><span>Scala</span><span>Spark</span><span>Hive · HDFS · YARN</span><span>Play Framework</span><span>Llama 3.3</span><span>Genie Space</span><span>PyTorch</span><span>MuJoCo · PPO</span><span>Power BI</span><span>Tableau</span><span>React · Node.js</span><span>Git · Maven</span>
-      <span aria-hidden="true">Databricks</span><span aria-hidden="true">AWS</span><span aria-hidden="true">PySpark</span><span aria-hidden="true">Delta Lake</span><span aria-hidden="true">Lakeflow</span><span aria-hidden="true">Scala</span><span aria-hidden="true">Spark</span><span aria-hidden="true">Hive · HDFS · YARN</span><span aria-hidden="true">Play Framework</span><span aria-hidden="true">Llama 3.3</span><span aria-hidden="true">Genie Space</span><span aria-hidden="true">PyTorch</span><span aria-hidden="true">MuJoCo · PPO</span><span aria-hidden="true">Power BI</span><span aria-hidden="true">Tableau</span><span aria-hidden="true">React · Node.js</span><span aria-hidden="true">Git · Maven</span>
+  <div class="marquee" id="marquee" aria-label="Tools I work with. Hover left or right to steer.">
+    <div class="marquee-track" id="marquee-track">
+      <span>Databricks</span><span>AWS</span><span>PySpark</span><span>Delta Lake</span><span>Lakeflow</span><span>Scala</span><span>Spark</span><span>Hive · HDFS · YARN</span><span>Play Framework</span><span>Llama 3.3</span><span>Genie Space</span><span>PyTorch</span><span>MuJoCo · PPO</span><span>SwiftUI</span><span>Power BI</span><span>Tableau</span><span>React · Node.js</span><span>Git · Maven</span>
     </div>
-  </div>
-</section>
-
-<!-- ============ WORK ============ -->
-<section class="section" id="work" aria-labelledby="work-title">
-  <header class="section-head reveal">
-    <span class="index">01</span>
-    <h2 id="work-title">Selected work</h2>
-    <p>Personal projects I designed and built end to end — from raw data to something you can click.</p>
-  </header>
-
-  <div class="work-grid">
-    <!-- RoverWatch -->
-    <article class="case case-wide reveal">
-      <a class="case-media" href="https://deamoncash.github.io/rover-watch-demo/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-        <img src="assets/roverwatch-current.jpg" alt="" width="1280" height="720" loading="lazy">
-      </a>
-      <div class="case-body">
-        <p class="case-meta"><span>2026</span><span>Data · Anomaly detection</span></p>
-        <h3>RoverWatch</h3>
-        <p>Explores historical environmental measurements from NASA’s Curiosity rover (REMS) and flags departures for review, comparing statistical and machine-learning methods.</p>
-        <ul class="tags"><li>Python</li><li>Isolation Forest</li><li>NASA REMS</li></ul>
-        <div class="case-links">
-          <a href="https://deamoncash.github.io/rover-watch-demo/" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/DeamonCash/rover-watch-demo" target="_blank" rel="noopener noreferrer" class="secondary">Code on GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </article>
-
-    <!-- NOVA -->
-    <article class="case case-nova reveal">
-      <div class="case-media nova-stage">
-        <div class="phone">
-          <img class="nova-shot" src="assets/nova-today-prototype.png" alt="NOVA Today screen, V3 prototype with demo data" width="390" height="844" loading="lazy">
-          <video class="nova-video" playsinline muted loop preload="none" src="assets/nova-demo-15s.mp4" aria-label="NOVA app demo, 15 seconds, simulated data" hidden></video>
-        </div>
-        <div class="seg" role="group" aria-label="NOVA preview">
-          <button type="button" data-nova="shot" aria-pressed="true">Screen</button>
-          <button type="button" data-nova="video" aria-pressed="false">Demo video</button>
-        </div>
-      </div>
-      <div class="case-body">
-        <p class="case-meta"><span>2026</span><span>iOS · Web · AI assistant</span></p>
-        <h3>NOVA</h3>
-        <p>A personal web and iOS app for routines, fitness and progress. Its AI assistant proposes exercise additions during active workouts and saves them only after the user confirms.</p>
-        <ul class="tags"><li>iOS</li><li>Web</li><li>LLM tool use</li></ul>
-        <p class="fine">Pictured V3 design is a separate prototype using demo data · Repository private</p>
-      </div>
-    </article>
-
-    <!-- Rover Lab -->
-    <article class="case case-lab reveal">
-      <a class="case-media lab-media" href="rover-lab/" tabindex="-1" aria-hidden="true">
-        <canvas id="lab-canvas" width="640" height="400"></canvas>
-        <span class="lab-badge">Simulation</span><span class="lab-play">▶ Watch it learn</span>
-      </a>
-      <div class="case-body">
-        <p class="case-meta"><span>2026</span><span>Reinforcement learning</span></p>
-        <h3>Rover Lab</h3>
-        <p>An exploratory rover simulation in MuJoCo where a PPO-trained agent learns to reach a goal using synthetic sensor data.</p>
-        <ul class="tags"><li>MuJoCo</li><li>PPO</li><li>Python</li></ul>
-        <div class="case-links">
-          <a href="rover-lab/">Watch the simulation <span aria-hidden="true">→</span></a>
-          <a href="https://rover-lab-deamoncash.onrender.com/" target="_blank" rel="noopener noreferrer" class="secondary">Drive it live <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="fine">Recorded runs open instantly; the live server may take up to a minute to wake up. Synthetic simulation — not a real rover or a reconstruction of its path.</p>
-      </div>
-    </article>
-  </div>
-
-  <div class="academic reveal">
-    <h3 class="mini-title">Academic projects</h3>
-    <ul class="rows">
-      <li><span class="yr">2025</span><strong>Movie Poster Classification</strong><span class="desc">Five-person team · compared CNNs and pretrained models (DenseNet201) in PyTorch</span></li>
-      <li><span class="yr">2025</span><strong>Movie Recommendation System</strong><span class="desc">Team project · collaborative filtering and k-NN</span></li>
-      <li><span class="yr">2023</span><strong>BlogNet</strong><span class="desc">Web development capstone · React, Node.js, MongoDB</span></li>
-      <li><span class="yr">2023</span><strong>Decision Tree</strong><span class="desc">Study of decision tree models</span></li>
-    </ul>
   </div>
 </section>
 
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience" aria-labelledby="exp-title">
   <header class="section-head reveal">
-    <span class="index">02</span>
+    <span class="index">01</span>
     <h2 id="exp-title">Experience</h2>
-    <p>Four years at Société Générale through a work-study apprenticeship, growing from data quality to big data and AI engineering.</p>
+    <p>Four years at Société Générale, growing from data quality to big data and AI engineering.</p>
   </header>
 
   <div class="company reveal">
     <div class="company-head">
       <h3>Société Générale</h3>
-      <span>France · 2022 — 2026 · Work-study apprenticeship</span>
+      <span>Global bank · France · 2022 — 2026</span>
     </div>
 
-    <ol class="timeline">
-      <li class="role reveal">
+    <ol class="timeline" id="timeline">
+      <span class="timeline-glow" aria-hidden="true"><i></i></span>
+      <li class="role">
         <span class="role-dot" aria-hidden="true"></span>
         <div class="role-when">2024 — 2026</div>
         <div class="role-main">
           <h4>Big Data Engineer</h4>
-          <p class="role-sum">Rebuilt a regulatory risk ETL pipeline with Databricks on AWS and migrated it to Lakeflow; built a data-quality prototype with LLM-assisted investigation.</p>
+          <p class="role-sum">Data pipelines, data quality and AI-assisted investigation for regulatory risk data.</p>
           <ul class="tags"><li>Databricks</li><li>AWS</li><li>PySpark</li><li>Delta Lake</li><li>Scala</li><li>Spark</li><li>Llama 3.3</li></ul>
           <details class="more">
             <summary><span>Details &amp; projects</span><i aria-hidden="true"></i></summary>
-            <div class="more-body">
-              <p>Used PySpark and Delta Lake to clean, join, and enrich data across Medallion layers and checked completeness for 85 enriched fields in development.</p>
-              <p>Built 23 pipeline checks for a data quality prototype and ran 605 checks across five synthetic scenarios in about five minutes. Classified 142 test anomalies using business rules and a data dictionary. Used Llama 3.3 to summarize findings and configured Genie Space for natural-language investigation.</p>
-              <p>Built Scala and Spark transformations to filter distributed risk data on Hadoop (Hive, HDFS, YARN) and developed internal REST APIs with Play Framework. Compared Apache Atlas, DataHub and OpenLineage for Spark compatibility, integration, and metadata capture. Verified transformations with unit tests using Git and Maven.</p>
-              <div class="subprojects">
-                <div><b>2026 · Data Quality &amp; AI prototype</b><p>Reconstructed a regulatory risk data pipeline in a development environment and built automated data-quality checks with Databricks, PySpark and Delta Lake. Findings made easier to explore through Llama 3.3 summaries and Genie Space.</p><small>Public summary based on the 2026 engineering presentation · Test environment</small></div>
-                <div><b>2025 · Data Lineage &amp; Big Data Engineering</b><p>Studied data-lineage approaches, evaluated tools, and contributed improvements to distributed data workflows and internal APIs, with code reviews and unit tests.</p><small>Public summary based on the 2025 engineering presentation</small></div>
-              </div>
+            <div class="boxes">
+              <article class="box">
+                <header><span>2026</span><h5>Data Quality &amp; AI prototype</h5></header>
+                <dl>
+                  <dt>Pipeline</dt><dd>Rebuilt a <b>regulatory risk ETL pipeline</b> with <b>Databricks on AWS</b> and migrated it to <b>Lakeflow</b>. Cleaned, joined and enriched data with <b>PySpark</b> and <b>Delta Lake</b> across <b>Medallion layers</b>; checked completeness for <b>85 enriched fields</b>.</dd>
+                  <dt>Quality checks</dt><dd>Built <b>23 pipeline checks</b>, ran <b>605 checks</b> across five synthetic scenarios in about five minutes, and classified <b>142 test anomalies</b> with business rules and a data dictionary.</dd>
+                  <dt>AI investigation</dt><dd>Used <b>Llama 3.3</b> to summarize findings and configured <b>Genie Space</b> for natural-language investigation.</dd>
+                </dl>
+                <small>Public summary based on the 2026 engineering presentation · Development environment</small>
+              </article>
+              <article class="box">
+                <header><span>2025</span><h5>Big Data Engineering &amp; Data Lineage</h5></header>
+                <dl>
+                  <dt>Distributed data</dt><dd>Built <b>Scala</b> and <b>Spark</b> transformations to filter risk data on <b>Hadoop</b> (Hive, HDFS, YARN) and developed internal <b>REST APIs</b> with <b>Play Framework</b>.</dd>
+                  <dt>Lineage</dt><dd>Compared <b>Apache Atlas</b>, <b>DataHub</b> and <b>OpenLineage</b> for Spark compatibility, integration and metadata capture.</dd>
+                  <dt>Engineering</dt><dd>Verified transformations with <b>unit tests</b> and code reviews, using <b>Git</b> and <b>Maven</b>.</dd>
+                </dl>
+                <small>Public summary based on the 2025 engineering presentation</small>
+              </article>
             </div>
           </details>
         </div>
       </li>
-      <li class="role reveal">
+      <li class="role">
         <span class="role-dot" aria-hidden="true"></span>
         <div class="role-when">2023 — 2024</div>
         <div class="role-main">
           <h4>Data Analyst — HR</h4>
-          <p class="role-sum">Automated arrival and departure calculations in Excel and VBA, reducing manual reporting and giving HR dashboards to track staffing changes.</p>
+          <p class="role-sum">Automated workforce reporting and gave HR dashboards to track staffing changes.</p>
           <ul class="tags"><li>VBA</li><li>Excel</li><li>Tableau</li><li>Jupyter</li></ul>
           <details class="more">
-            <summary><span>Details</span><i aria-hidden="true"></i></summary>
-            <div class="more-body">
-              <p>Used Tableau and Jupyter Notebook to present workforce analyses for onboarding, offboarding, and planning.</p>
-              <div class="subprojects"><div><b>2023–2024 · HR Reporting &amp; Data Analysis</b><p>Replaced manual workforce movement calculations with Excel and VBA automation and created dashboards to track employee arrivals and departures.</p><small>Public summary based on the HR project presentation</small></div></div>
+            <summary><span>Details &amp; projects</span><i aria-hidden="true"></i></summary>
+            <div class="boxes">
+              <article class="box">
+                <header><span>2023 — 2024</span><h5>HR Reporting &amp; Data Analysis</h5></header>
+                <dl>
+                  <dt>Automation</dt><dd>Replaced manual arrival and departure calculations with <b>Excel</b> and <b>VBA</b> automation, reducing manual reporting.</dd>
+                  <dt>Dashboards</dt><dd>Presented workforce analyses for onboarding, offboarding and planning with <b>Tableau</b> and <b>Jupyter Notebook</b>.</dd>
+                </dl>
+                <small>Public summary based on the HR project presentation</small>
+              </article>
             </div>
           </details>
         </div>
       </li>
-      <li class="role reveal">
+      <li class="role">
         <span class="role-dot" aria-hidden="true"></span>
         <div class="role-when">2022 — 2023</div>
         <div class="role-main">
           <h4>Data Quality / KYC</h4>
-          <p class="role-sum">Developed an accepted KYC proof of concept and helped cut missing country-of-birth entries for key account parties by more than 10%.</p>
+          <p class="role-sum">Investigated KYC data-quality anomalies and mapped partner data to support regulatory reviews.</p>
           <ul class="tags"><li>VBA</li><li>Power BI</li><li>Data mapping</li></ul>
           <details class="more">
-            <summary><span>Details</span><i aria-hidden="true"></i></summary>
-            <div class="more-body">
-              <p>Investigated data quality anomalies using VBA and Power BI and mapped external partner data with other teams to support KYC reviews.</p>
-              <div class="subprojects"><div><b>2022–2023 · KYC Data Quality &amp; Mapping</b><p>Developed an accepted KYC proof of concept, investigated data-quality anomalies, and mapped external partner data to support regulatory requirements.</p><small>Public summary based on the 2023 academic presentation</small></div></div>
+            <summary><span>Details &amp; projects</span><i aria-hidden="true"></i></summary>
+            <div class="boxes">
+              <article class="box">
+                <header><span>2022 — 2023</span><h5>KYC Data Quality &amp; Mapping</h5></header>
+                <dl>
+                  <dt>Proof of concept</dt><dd>Developed an <b>accepted KYC proof of concept</b>.</dd>
+                  <dt>Anomalies</dt><dd>Investigated data-quality anomalies with <b>VBA</b> and <b>Power BI</b>; helped cut missing country-of-birth entries for key account parties by <b>more than 10%</b>.</dd>
+                  <dt>Mapping</dt><dd>Mapped <b>external partner data</b> with other teams to support KYC reviews and regulatory requirements.</dd>
+                </dl>
+                <small>Public summary based on the 2023 academic presentation</small>
+              </article>
             </div>
           </details>
         </div>
@@ -258,12 +205,112 @@
   </div>
 </section>
 
+<!-- ============ WORK ============ -->
+<section class="section" id="work" aria-labelledby="work-title">
+  <header class="section-head reveal">
+    <span class="index">02</span>
+    <h2 id="work-title">Selected work</h2>
+    <p>Personal projects I designed and built end to end — from raw data to something you can click.</p>
+  </header>
+
+  <div class="work-grid">
+    <!-- NOVA -->
+    <article class="case case-nova reveal" id="nova">
+      <div class="case-media nova-stage">
+        <div class="seg" role="group" aria-label="NOVA preview">
+          <button type="button" data-nova="video" aria-pressed="true">Demo video</button>
+          <button type="button" data-nova="shot" aria-pressed="false">Screen</button>
+        </div>
+        <div class="nova-view nova-video-view">
+          <video class="nova-video" playsinline muted loop preload="metadata" src="assets/nova-demo-15s.mp4" poster="assets/nova-demo-poster.jpg" aria-label="NOVA app demo, 15 seconds, simulated data"></video>
+        </div>
+        <div class="nova-view nova-shot-view" hidden>
+          <div class="phone"><img src="assets/nova-today-mascot.jpg" alt="NOVA Today screen with the NOVA assistant mascot, demo data" width="588" height="1280" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="case-body">
+        <p class="case-meta"><span>2026</span><span>iOS · Web · AI assistant</span></p>
+        <h3>NOVA</h3>
+        <p>A personal web and iOS app for routines, fitness and progress. Its AI assistant, NOVA, proposes exercise additions during active workouts and saves them only after the user confirms.</p>
+        <ul class="tags"><li>SwiftUI</li><li>Web</li><li>AI assistant</li></ul>
+        <div class="case-links">
+          <button type="button" class="link-primary" data-nova-play>Watch the demo <span aria-hidden="true">▶</span></button>
+          <span class="link-muted">Code · private repository</span>
+        </div>
+        <p class="fine">Demo and screens use simulated data.</p>
+      </div>
+    </article>
+
+    <!-- RoverWatch -->
+    <article class="case case-half reveal">
+      <a class="case-media rw-media" href="https://deamoncash.github.io/rover-watch-demo/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="assets/roverwatch-current.jpg" alt="" width="1280" height="720" loading="lazy">
+        <span class="media-tag">Mars series · 1</span>
+      </a>
+      <div class="case-body">
+        <p class="case-meta"><span>2026</span><span>Data · Anomaly detection</span></p>
+        <h3>RoverWatch</h3>
+        <p>Explores real environmental measurements from NASA’s Curiosity rover (REMS) and flags departures for review, comparing statistical and machine-learning methods.</p>
+        <ul class="tags"><li>Python</li><li>Isolation Forest</li><li>PCA</li><li>NASA REMS</li></ul>
+        <div class="case-links">
+          <a class="link-primary" href="https://deamoncash.github.io/rover-watch-demo/" target="_blank" rel="noopener noreferrer">Open the app <span aria-hidden="true">↗</span></a>
+          <a class="link-secondary" href="https://github.com/DeamonCash/rover-watch-demo" target="_blank" rel="noopener noreferrer">Code on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="fine">Real historical data · independent research.</p>
+      </div>
+    </article>
+
+    <!-- Rover Lab -->
+    <article class="case case-half case-lab reveal">
+      <a class="case-media lab-media" href="rover-lab/" tabindex="-1" aria-hidden="true">
+        <canvas id="lab-canvas" width="640" height="400"></canvas>
+        <span class="media-tag">Mars series · 2</span>
+        <span class="lab-play">▶ Watch it learn</span>
+      </a>
+      <div class="case-body">
+        <p class="case-meta"><span>2026</span><span>Reinforcement learning</span></p>
+        <h3>Rover Lab</h3>
+        <p>A rover simulation in MuJoCo where a PPO-trained agent learns to reach a goal using synthetic range sensors — the companion to RoverWatch.</p>
+        <ul class="tags"><li>MuJoCo</li><li>PPO</li><li>Python</li><li>Three.js</li></ul>
+        <div class="case-links">
+          <a class="link-primary" href="rover-lab/">Watch the simulation <span aria-hidden="true">→</span></a>
+          <a class="link-secondary" href="https://rover-lab-deamoncash.onrender.com/" target="_blank" rel="noopener noreferrer">Drive it live <span aria-hidden="true">↗</span></a>
+          <span class="link-muted">Code · private repository</span>
+        </div>
+        <p class="fine">Recorded runs open instantly; the live server may take up to a minute to wake up. Synthetic simulation, not a real rover.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="academic reveal">
+    <h3 class="mini-title">Academic projects</h3>
+    <div class="acad-grid">
+      <button type="button" class="acad" data-project="posters">
+        <span class="acad-cover cover-posters" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="acad-body"><span class="acad-meta">2025 · Computer vision</span><strong>Movie Poster Classification</strong><span class="acad-desc">Compared CNNs and pretrained models to classify movie posters.</span><span class="acad-tags">PyTorch · DenseNet201</span></span>
+      </button>
+      <button type="button" class="acad" data-project="reco">
+        <span class="acad-cover cover-reco" aria-hidden="true"></span>
+        <span class="acad-body"><span class="acad-meta">2025 · Recommender systems</span><strong>Movie Recommendation System</strong><span class="acad-desc">Recommended movies with collaborative filtering and k-NN.</span><span class="acad-tags">Collaborative filtering · k-NN</span></span>
+      </button>
+      <button type="button" class="acad" data-project="blognet">
+        <span class="acad-cover cover-blog" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="acad-body"><span class="acad-meta">2023 · Web development</span><strong>BlogNet</strong><span class="acad-desc">Web development capstone project.</span><span class="acad-tags">React · Node.js · MongoDB</span></span>
+      </button>
+      <button type="button" class="acad" data-project="tree">
+        <span class="acad-cover cover-tree" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M60 10 L30 38 M60 10 L90 38 M30 38 L16 66 M30 38 L44 66 M90 38 L76 66 M90 38 L104 66"/><circle cx="60" cy="10" r="5"/><circle cx="30" cy="38" r="4.5"/><circle cx="90" cy="38" r="4.5"/><circle cx="16" cy="66" r="4"/><circle cx="44" cy="66" r="4"/><circle cx="76" cy="66" r="4"/><circle cx="104" cy="66" r="4"/></svg></span>
+        <span class="acad-body"><span class="acad-meta">2023 · Machine learning</span><strong>Decision Tree</strong><span class="acad-desc">A study of decision tree models.</span><span class="acad-tags">Machine learning · Decision trees</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <!-- ============ EDUCATION ============ -->
 <section class="section" id="education" aria-labelledby="edu-title">
   <header class="section-head reveal">
     <span class="index">03</span>
     <h2 id="edu-title">Education</h2>
-    <p>Engineering, AI and data science across France, Thailand and Texas. Every credential can be opened.</p>
+    <p>Engineering, AI and data science across France, Thailand and Texas. Every credential can be opened, in English.</p>
   </header>
 
   <div class="edu-grid">
@@ -306,17 +353,23 @@
       <p class="edu-sub">Houston, Texas</p>
       <div class="edu-proof"><button type="button" data-credential="san-jacinto-diploma">Diploma</button></div>
     </article>
+    <article class="edu edu-mini reveal">
+      <span class="edu-when">2017</span>
+      <h3>French Baccalaureate</h3>
+      <p class="edu-deg">Science track, engineering sciences</p>
+      <p class="edu-sub">Académie de Paris</p>
+      <div class="edu-proof"><button type="button" data-credential="french-baccalaureate">Diploma</button></div>
+    </article>
   </div>
 
   <div class="training reveal">
     <h3 class="mini-title">Courses &amp; certificates</h3>
-    <ul class="rows certs">
-      <li><span class="state done">Completed</span><strong>Building with the Claude API</strong><span class="desc">Anthropic · Dec 2026 · prompt evaluation, tool use, RAG, MCP, agents</span><a href="https://academy.claude.com/verify/e2c39cba1080d090201f908420817f07" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
-      <li><span class="state done">Completed</span><strong>Databricks Data Engineer Associate — Preparation</strong><span class="desc">Udemy · Nov 2026 · Spark SQL, PySpark, Delta Lake, Lakeflow</span><a href="https://www.udemy.com/certificate/UC-a2679225-9622-462d-a7d9-0be806ca043e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
-      <li><span class="state done">Completed</span><strong>Python for Machine Learning &amp; Data Science Masterclass</strong><span class="desc">Udemy · Nov 2026</span><a href="https://www.udemy.com/certificate/UC-3bb00277-aadc-471a-bc36-e1c55f91fa7e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
-      <li><span class="state done">Completed</span><strong>Complete Python Bootcamp</strong><span class="desc">Udemy · Nov 2022 · Jose Portilla, Pierian Training</span><a href="https://www.udemy.com/certificate/UC-1d11c0c8-5aeb-42a5-9d2f-fe4a362cbb2e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
-      <li><span class="state pending">Preparing</span><strong>Databricks Certified Data Engineer Associate</strong><span class="desc">Official exam · pending</span><span></span></li>
-      <li><span class="state done">Completed</span><strong>French Baccalaureate</strong><span class="desc">Académie de Paris · 2017 · science track, engineering sciences</span><button type="button" data-credential="french-baccalaureate">View ↗</button></li>
+    <ul class="certs">
+      <li class="cert cert-pending"><span class="state pending">In progress</span><strong>Databricks Certified Data Engineer Associate</strong><span class="desc">Official certification exam · preparing</span><span class="cert-link"></span></li>
+      <li class="cert"><span class="state done">Completed</span><strong>Building with the Claude API</strong><span class="desc">Anthropic · Dec 2026 · prompt evaluation, tool use, RAG, MCP, agents</span><a class="cert-link" href="https://academy.claude.com/verify/e2c39cba1080d090201f908420817f07" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
+      <li class="cert"><span class="state done">Completed</span><strong>Databricks Data Engineer Associate — Preparation</strong><span class="desc">Udemy · Nov 2026 · Spark SQL, PySpark, Delta Lake, Lakeflow</span><a class="cert-link" href="https://www.udemy.com/certificate/UC-a2679225-9622-462d-a7d9-0be806ca043e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
+      <li class="cert"><span class="state done">Completed</span><strong>Python for Machine Learning &amp; Data Science Masterclass</strong><span class="desc">Udemy · Nov 2026</span><a class="cert-link" href="https://www.udemy.com/certificate/UC-3bb00277-aadc-471a-bc36-e1c55f91fa7e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
+      <li class="cert"><span class="state done">Completed</span><strong>Complete Python Bootcamp</strong><span class="desc">Udemy · Nov 2022 · Jose Portilla, Pierian Training</span><a class="cert-link" href="https://www.udemy.com/certificate/UC-1d11c0c8-5aeb-42a5-9d2f-fe4a362cbb2e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
     </ul>
   </div>
 </section>
@@ -343,19 +396,24 @@
     <div class="contact-copy reveal">
       <p class="eyebrow"><span class="line" aria-hidden="true"></span>Let’s connect</p>
       <h2 id="contact-title">Let’s build something <em>useful</em><span class="dot">.</span></h2>
-      <p>Data &amp; AI engineer interested in applied AI, intelligent products, finance and space. Open to roles in the U.S.</p>
-      <div class="contact-actions">
-        <a class="btn btn-primary btn-lg" href="mailto:mehdi.alizadeh986@gmail.com?subject=Hello%20Mehdi">mehdi.alizadeh986@gmail.com <span aria-hidden="true">↗</span></a>
-        <button class="btn btn-ghost copy" type="button" data-copy="mehdi.alizadeh986@gmail.com">Copy</button>
-      </div>
-      <div class="socials">
-        <a href="https://www.linkedin.com/in/mehdializadeh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="https://github.com/DeamonCash" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <p class="contact-lede">Data &amp; AI engineer interested in applied AI, intelligent products, finance and space. Open to roles in the U.S.</p>
+      <div class="tiles">
+        <div class="tile tile-mail">
+          <span class="tile-label">Email</span>
+          <a href="mailto:mehdi.alizadeh986@gmail.com?subject=Hello%20Mehdi" class="tile-main">mehdi.alizadeh986@gmail.com</a>
+          <div class="tile-actions"><a href="mailto:mehdi.alizadeh986@gmail.com?subject=Hello%20Mehdi">Write ↗</a><button type="button" data-copy="mehdi.alizadeh986@gmail.com">Copy</button></div>
+        </div>
+        <a class="tile" href="https://www.linkedin.com/in/mehdializadeh/" target="_blank" rel="noopener noreferrer"><span class="tile-label">LinkedIn</span><span class="tile-main">in/mehdializadeh</span><span class="tile-arrow" aria-hidden="true">↗</span></a>
+        <a class="tile" href="https://github.com/DeamonCash" target="_blank" rel="noopener noreferrer"><span class="tile-label">GitHub</span><span class="tile-main">DeamonCash</span><span class="tile-arrow" aria-hidden="true">↗</span></a>
+        <a class="tile" href="resume.pdf" download="Mehdi-Alizadeh-Resume.pdf"><span class="tile-label">Resume</span><span class="tile-main">One page · PDF</span><span class="tile-arrow" aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="contact-visual reveal" aria-hidden="true">
-      <svg class="contact-orbit" viewBox="0 0 400 400"><ellipse cx="200" cy="200" rx="190" ry="70"/><ellipse cx="200" cy="200" rx="150" ry="120"/></svg>
-      <img src="assets/portrait-mehdi-contact.webp" alt="" width="825" height="929" loading="lazy">
+      <div class="porthole">
+        <svg class="contact-orbit" viewBox="0 0 400 400"><ellipse cx="200" cy="200" rx="196" ry="70"/><g class="csat"><circle r="5"/></g></svg>
+        <div class="porthole-disc"><img src="assets/portrait-mehdi-contact.webp" alt="" width="825" height="929" loading="lazy"></div>
+        <span class="porthole-chip"><span class="pulse"></span>Available · U.S. roles</span>
+      </div>
     </div>
   </div>
 </section>
@@ -378,56 +436,164 @@
   <div class="modal-body"><img src="assets/resume-preview-20261204.png" alt="Enlarged preview of Mehdi Alizadeh’s resume" width="1224" height="1584" loading="lazy"></div>
 </dialog>
 
-<!-- Credential contents (from the published site) -->
+<!-- Academic project sheets -->
+<template id="proj-posters">
+  <h4>Movie Poster Classification</h4>
+  <p class="note">2025 · Academic team project · five students</p>
+  <p>We compared convolutional neural networks with pretrained models to classify movie posters, exploring computer vision with <b>PyTorch</b> and <b>DenseNet201</b>.</p>
+  <ul class="tags"><li>PyTorch</li><li>CNN</li><li>DenseNet201</li><li>Transfer learning</li></ul>
+  <p class="note">The code is not public yet.</p>
+</template>
+<template id="proj-reco">
+  <h4>Movie Recommendation System</h4>
+  <p class="note">2025 · Academic team project</p>
+  <p>A movie recommender built with <b>collaborative filtering</b> and <b>k-nearest neighbors</b>.</p>
+  <ul class="tags"><li>Collaborative filtering</li><li>k-NN</li><li>Python</li></ul>
+  <p class="note">The code is not public yet.</p>
+</template>
+<template id="proj-blognet">
+  <h4>BlogNet</h4>
+  <p class="note">2023 · Web development capstone</p>
+  <p>Web development capstone project built with <b>React</b>, <b>Node.js</b> and <b>MongoDB</b>.</p>
+  <ul class="tags"><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
+  <p class="note">The code is not public yet.</p>
+</template>
+<template id="proj-tree">
+  <h4>Decision Tree</h4>
+  <p class="note">2023 · Academic study</p>
+  <p>A study of <b>decision tree models</b>.</p>
+  <ul class="tags"><li>Machine learning</li><li>Decision trees</li></ul>
+  <p class="note">The code is not public yet.</p>
+</template>
+
+<!-- Credentials: English recreation first, original second -->
 <template id="tpl-42-acceptance">
   <h4>42 Paris admission email</h4>
   <div class="lang" data-lang>
     <div class="seg"><button type="button" aria-pressed="true" data-pane="en">English</button><button type="button" aria-pressed="false" data-pane="fr">Original (French)</button></div>
-    <div data-pane-id="en"><p class="note">Unofficial English translation of an excerpt · September 8, 2023</p><p>After completing the Piscine selection process, you have been selected to join 42 at the start of the next intake.</p><p class="note">42 Paris admissions team</p></div>
+    <div data-pane-id="en">
+      <p class="note">Unofficial English translation · layout recreated from the original</p>
+      <div class="doc doc-mail">
+        <div class="mail-top"><strong>Admission to 42</strong><span>1 message</span></div>
+        <div class="mail-from"><span><b>42 Paris</b> &lt;rentree@42.fr&gt;</span><span>September 8, 2023 at 6:33 PM</span></div>
+        <span class="redact" style="width:42%"></span>
+        <h6>Your results are available</h6>
+        <div class="mail-body">
+          <p>Hello, young novice…</p>
+          <p>… or rather, young cadet?</p>
+          <p>After going through the Piscine, you have been selected to join 42 at the next intake.</p>
+          <p>Go to your <u>application portal</u> and select the next intake to join us for good.</p>
+          <p><b>Starting September 18, you will receive the information needed to complete your administrative enrollment.</b></p>
+          <p>Congratulations… and welcome to the three best years of your life! Best regards,</p>
+          <p>The 42 Paris team</p>
+        </div>
+      </div>
+    </div>
     <div data-pane-id="fr" lang="fr" hidden><img src="assets/42-paris-acceptance-fr.webp" width="1161" height="1079" alt="Extrait du courriel du 8 septembre 2023 confirmant l’admission à 42 Paris après la Piscine. Coordonnées personnelles masquées."></div>
   </div>
-</template>
-<template id="tpl-san-jacinto-diploma">
-  <h4>San Jacinto College diploma</h4>
-  <p class="note">Associate of Science, Engineering · Awarded May 13, 2022</p>
-  <img src="assets/san-jacinto-diploma.webp" width="1650" height="1275" alt="San Jacinto Community College District diploma awarding an Associate of Science in Engineering, with signatures masked.">
 </template>
 <template id="tpl-efrei-diploma">
   <h4>EFREI diploma</h4>
   <div class="lang" data-lang>
     <div class="seg"><button type="button" aria-pressed="true" data-pane="en">English</button><button type="button" aria-pressed="false" data-pane="fr">Original (French)</button></div>
-    <div data-pane-id="en"><p class="note">Unofficial English translation</p><p><strong>Bachelor, Software Development &amp; Data</strong><br>EFREI Paris · Academic year 2022–2023</p><p>Based on the certification panel’s decision for the 2022–2023 academic year, Frédéric Meunier, Director General of EFREI Paris, certifies that Mehdi Alizadeh met all the theoretical and practical assessment requirements for the Bachelor Dev &amp; Data diploma.</p><p>The program represents three years of postsecondary study (Bac+3) and certifies completion of 180 ECTS credits.</p><p class="note">Issued in Villejuif, France, on July 7, 2023.</p></div>
+    <div data-pane-id="en">
+      <p class="note">Unofficial English translation · layout recreated from the original</p>
+      <div class="doc doc-efrei">
+        <div class="doc-frame">
+          <p class="efrei-mark">efrei<span>Paris Panthéon-Assas University</span></p>
+          <p class="caps">EFREI Paris, Grande École of digital technology<br>Having regard to the minutes of the certification panel for the 2022–2023 academic year, I, the undersigned Frédéric Meunier, certify that:</p>
+          <p class="name">Mr. Mehdi ALIZADEH <span class="redact" style="width:46%"></span></p>
+          <p class="caps">has met all the requirements of the theoretical and practical examinations needed to obtain the diploma of:</p>
+          <p class="title">Bachelor Dev &amp; Data</p>
+          <p class="caps">Bac+3 level program certifying the completion of 180 ECTS (European Credit Transfer System)</p>
+          <div class="doc-cols">
+            <div><p class="caps">Registration no.: <span class="redact" style="width:80px"></span></p><p class="caps">The holder</p><span class="redact sig"></span></div>
+            <div class="right"><p class="caps">Issued in Villejuif, July 7, 2023</p><p class="caps">Director General of EFREI Paris</p><span class="redact sig"></span></div>
+          </div>
+          <p class="foot">Efrei Paris · 30-32 avenue de la République, 94800 Villejuif, France<br><small>Non-profit association (1901 law) · Private technical higher-education institution</small></p>
+        </div>
+      </div>
+    </div>
     <div data-pane-id="fr" lang="fr" hidden><img src="assets/efrei-diploma-fr.webp" width="1550" height="1102" alt="Diplôme Bachelor Dev &amp; Data décerné à Mehdi Alizadeh par EFREI Paris le 7 juillet 2023. Données personnelles et signatures masquées."></div>
   </div>
 </template>
-<template id="tpl-kmutt-certificate">
-  <h4>KMUTT exchange certificate</h4>
-  <p class="note">ESIEA International Program · May–July 2024</p>
-  <img src="assets/kmutt-certificate.webp" width="1272" height="1800" alt="KMUTT Certificate of Completion for the 2024 ESIEA International Program">
+<template id="tpl-efrei-rncp">
+  <h4>Professional title — Application Designer &amp; Developer</h4>
+  <div class="lang" data-lang>
+    <div class="seg"><button type="button" aria-pressed="true" data-pane="en">English</button><button type="button" aria-pressed="false" data-pane="fr">Original (French)</button></div>
+    <div data-pane-id="en">
+      <p class="note">Unofficial English translation · layout recreated from the original</p>
+      <div class="doc doc-rncp">
+        <div class="rncp-head"><div class="ministry">Ministry of Labour,<br>Full Employment<br>and Integration<small>Liberty · Equality · Fraternity</small></div><div><p class="rep">French Republic</p><p class="wm">Professional Title</p></div></div>
+        <p>Mr. ALIZADEH Mehdi <span class="redact" style="width:34%"></span> has been awarded, by decision of the jury, the professional title of:</p>
+        <p class="center"><b>Application Designer and Developer</b><br><small>(Order of April 6, 2018, published in the Official Journal of April 17, 2018)</small></p>
+        <p class="center">This title is classified at level 6 of the French national framework of professional certifications,<br>in activity field 326t.</p>
+        <p class="center">Issued in Créteil (Val-de-Marne) on July 27, 2023</p>
+        <p class="right">Regional Manager<br>Gaëtan RUDANT</p>
+        <p class="center tiny">The Regional and Interdepartmental Director of the Economy, Employment, Labour and Solidarity of Île-de-France</p>
+      </div>
+    </div>
+    <div data-pane-id="fr" lang="fr" hidden><img src="assets/efrei-rncp.webp" width="1600" height="1131" alt="Titre professionnel Concepteur développeur d’applications de niveau 6, avec données personnelles masquées"></div>
+  </div>
 </template>
 <template id="tpl-esiea-attestation">
   <h4>ESIEA degree completion attestation</h4>
   <div class="lang" data-lang>
     <div class="seg"><button type="button" aria-pressed="true" data-pane="en">English</button><button type="button" aria-pressed="false" data-pane="fr">Original (French)</button></div>
-    <div data-pane-id="en"><p class="note">August 26, 2026 · Unofficial English summary</p><p>ESIEA confirms completion of all required coursework, the required TOEIC score, international experience, and the final project defense. The holder meets the requirements for the ESIEA engineering degree.</p></div>
+    <div data-pane-id="en">
+      <p class="note">Unofficial English translation · layout recreated from the original</p>
+      <div class="doc doc-esiea">
+        <p class="esiea-mark">esiea<small>Engineers for useful digital technology</small></p>
+        <h6>Certificate of Completion</h6>
+        <p>I, the undersigned, Mr. Olivier LENOIR, Director of Studies at ESIEA (School of Engineers for useful digital technology), located at 4 allée Katherine Johnson, 94200 Ivry-sur-Seine, France,</p>
+        <p>certify that<br>Mr. ALIZADEH Mehdi</p>
+        <span class="redact" style="width:46%"></span>
+        <ul>
+          <li>has completed all courses of the ESIEA curriculum;</li>
+          <li>has achieved the minimum required TOEIC score (800 points minimum);</li>
+          <li>has completed the international experience requirement;</li>
+          <li>has passed the defense of his end-of-studies assignment.</li>
+        </ul>
+        <p>As of today, we have verified that Mr. ALIZADEH Mehdi has completed all courses that make up the degree, has achieved the required TOEIC score, and meets all the requirements to be awarded the ESIEA engineering degree.</p>
+        <p class="right">Issued in Paris, Wednesday, August 26, 2026<br><br>Mr. Olivier LENOIR<br>Director of Studies, ESIEA</p>
+        <span class="redact sig right-block"></span>
+      </div>
+    </div>
     <div data-pane-id="fr" lang="fr" hidden><img src="assets/esiea-attestation.webp" width="1274" height="1800" alt="Attestation de réussite ESIEA avec données personnelles et signature masquées"></div>
-  </div>
-</template>
-<template id="tpl-efrei-rncp">
-  <h4>Application Developer professional title</h4>
-  <div class="lang" data-lang>
-    <div class="seg"><button type="button" aria-pressed="true" data-pane="en">English</button><button type="button" aria-pressed="false" data-pane="fr">Original (French)</button></div>
-    <div data-pane-id="en"><p class="note">French national qualifications framework · Level 6 · July 2023 · Unofficial English summary</p><p>The French Ministry of Labor awarded the professional title of Application Developer, classified at level 6 in the French national qualifications framework.</p></div>
-    <div data-pane-id="fr" lang="fr" hidden><img src="assets/efrei-rncp.webp" width="1600" height="1131" alt="Titre professionnel Concepteur développeur d’applications de niveau 6, avec données personnelles masquées"></div>
   </div>
 </template>
 <template id="tpl-french-baccalaureate">
   <h4>French Baccalaureate</h4>
   <div class="lang" data-lang>
     <div class="seg"><button type="button" aria-pressed="true" data-pane="en">English</button><button type="button" aria-pressed="false" data-pane="fr">Original (French)</button></div>
-    <div data-pane-id="en"><p class="note">Académie de Paris · 2017 · Unofficial English summary</p><p>French general baccalaureate in the science track, with a specialization in engineering sciences.</p></div>
+    <div data-pane-id="en">
+      <p class="note">Unofficial English translation · layout recreated from the original</p>
+      <div class="doc doc-bac">
+        <p class="center caps">Ministry of National Education</p>
+        <p class="center caps small">Académie de Paris</p>
+        <p class="bac-title">General Baccalaureate<br>Diploma</p>
+        <p>Having regard to the minutes of the general baccalaureate examination drawn up by the chair of the examination board;<br>The general baccalaureate diploma</p>
+        <p class="row"><span>in</span><code>Science track, specialization ENGINEERING SCIENCES</code></p>
+        <p class="row"><span>is awarded for the session</span><code>2017</code></p>
+        <p class="row"><span>to</span><code>MR. ALIZADEH Mehdi</code></p>
+        <p class="row"><span>born on</span><span class="redact" style="width:46%"></span></p>
+        <p>and confers the degree of <i>bachelier</i>, with all the rights and privileges attached to it.</p>
+        <p class="row right"><span>Issued on</span><code>September 7, 2017, Arcueil</code></p>
+        <div class="doc-cols"><span class="redact sig"></span><span class="redact sig"></span></div>
+      </div>
+    </div>
     <div data-pane-id="fr" lang="fr" hidden><img src="assets/french-baccalaureate.webp" width="1600" height="1132" alt="Diplôme du baccalauréat général, série scientifique, avec données personnelles masquées"></div>
   </div>
+</template>
+<template id="tpl-san-jacinto-diploma">
+  <h4>San Jacinto College diploma</h4>
+  <p class="note">Associate of Science, Engineering · Awarded May 13, 2022 · Original in English</p>
+  <img src="assets/san-jacinto-diploma.webp" width="1650" height="1275" alt="San Jacinto Community College District diploma awarding an Associate of Science in Engineering, with signatures masked.">
+</template>
+<template id="tpl-kmutt-certificate">
+  <h4>KMUTT exchange certificate</h4>
+  <p class="note">ESIEA International Program · May–July 2024 · Original in English</p>
+  <img src="assets/kmutt-certificate.webp" width="1272" height="1800" alt="KMUTT Certificate of Completion for the 2024 ESIEA International Program">
 </template>
 
 <!-- ============ ASSISTANT (same Gemini service as the live site) ============ -->
@@ -464,7 +630,7 @@
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=3.1" defer></script>
 <script type="module" src="portfolio-assistant.js"></script>
 </body>
 </html>
