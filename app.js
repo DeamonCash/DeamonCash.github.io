@@ -24,18 +24,28 @@
     updateTimeline();
   };
 
-  /* ---------- Experience: blue light that follows the scroll ---------- */
-  const timeline = $('#timeline');
-  const glow = timeline?.querySelector('.timeline-glow');
-  const roles = timeline ? [...timeline.querySelectorAll('.role')] : [];
+  /* ---------- Experience: soft light that follows the scroll, down to the last role ---------- */
+  const rail = $('#exp-rail');
+  const glow = rail?.querySelector('.timeline-glow');
+  const roles = rail ? [...rail.querySelectorAll('.role')] : [];
+  const deepRole = rail?.querySelector('.company-small .role');
   function updateTimeline() {
-    if (!timeline) return;
-    const box = timeline.getBoundingClientRect();
-    const target = innerHeight * 0.55;
-    const total = box.height - 20;
-    const h = Math.max(0, Math.min(total, target - box.top - 10));
+    if (!rail || !roles.length) return;
+    const box = rail.getBoundingClientRect();
+    const dots = roles.map(r => r.querySelector('.role-dot').getBoundingClientRect());
+    const first = dots[0], lastDot = dots[dots.length - 1];
+    const x = first.left + first.width / 2 - box.left;
+    const top = first.top + first.height / 2 - box.top;
+    const end = lastDot.top + lastDot.height / 2 - box.top;
+    rail.style.setProperty('--rail-x', x + 'px');
+    rail.style.setProperty('--rail-top', top + 'px');
+    rail.style.setProperty('--rail-h', (end - top) + 'px');
+    const target = innerHeight * 0.55 - box.top;
+    const h = Math.max(0, Math.min(end - top, target - top));
     glow.style.setProperty('--glow', h + 'px');
-    roles.forEach(r => r.classList.toggle('lit', r.getBoundingClientRect().top + 14 < target));
+    roles.forEach((r, i) => r.classList.toggle('lit', dots[i].top + dots[i].height / 2 - box.top <= top + h + 1));
+    const deepStart = deepRole ? deepRole.closest('.company').getBoundingClientRect().top - box.top - 40 : Infinity;
+    rail.classList.toggle('deep', top + h > deepStart);
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);

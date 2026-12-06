@@ -91,6 +91,21 @@
   </div>
 </section>
 
+<!-- ============ CREDENTIALS AT A GLANCE ============ -->
+<section class="glance" aria-labelledby="glance-title">
+  <div class="glance-head reveal">
+    <h2 id="glance-title" class="mini-title">Degrees &amp; certificates</h2>
+    <a href="#education">All education &amp; certificates ↓</a>
+  </div>
+  <div class="glance-row">
+    <button type="button" class="g-card reveal" data-credential="esiea-attestation"><span class="g-kind">Engineering degree · 2026</span><strong>ESIEA</strong><span>Master’s-level, AI &amp; Data Science</span><i>View ↗</i></button>
+    <button type="button" class="g-card reveal" data-credential="efrei-diploma"><span class="g-kind">Bachelor · 2023</span><strong>EFREI</strong><span>Software Development &amp; Data</span><i>View ↗</i></button>
+    <a class="g-card reveal" href="https://academy.claude.com/verify/e2c39cba1080d090201f908420817f07" target="_blank" rel="noopener noreferrer"><span class="g-kind">Certificate · 2026</span><strong>Claude API</strong><span>Anthropic · tool use, RAG, MCP, agents</span><i>Verify ↗</i></a>
+    <a class="g-card g-pending reveal" href="#training"><span class="g-kind">In progress</span><strong>Databricks</strong><span>Data Engineer Associate certification</span><i>Details ↓</i></a>
+    <button type="button" class="g-card reveal" data-credential="42-acceptance"><span class="g-kind">Admission · 2023</span><strong>42 Paris</strong><span>Accepted after the Piscine</span><i>View ↗</i></button>
+  </div>
+</section>
+
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience" aria-labelledby="exp-title">
   <header class="section-head reveal">
@@ -99,14 +114,16 @@
     <p>Four years at Société Générale, growing from data quality to big data and AI engineering.</p>
   </header>
 
+  <div class="exp-rail" id="exp-rail">
+  <span class="rail-base" aria-hidden="true"></span>
+  <span class="timeline-glow" aria-hidden="true"><i></i></span>
   <div class="company reveal">
     <div class="company-head">
       <h3>Société Générale</h3>
       <span>Global bank · France · 2022 — 2026</span>
     </div>
 
-    <ol class="timeline" id="timeline">
-      <span class="timeline-glow" aria-hidden="true"><i></i></span>
+    <ol class="timeline">
       <li class="role">
         <span class="role-dot" aria-hidden="true"></span>
         <div class="role-when">2024 — 2026</div>
@@ -202,6 +219,7 @@
         </div>
       </li>
     </ol>
+  </div>
   </div>
 </section>
 
@@ -362,7 +380,7 @@
     </article>
   </div>
 
-  <div class="training reveal">
+  <div class="training reveal" id="training">
     <h3 class="mini-title">Courses &amp; certificates</h3>
     <ul class="certs">
       <li class="cert cert-pending"><span class="state pending">In progress</span><strong>Databricks Certified Data Engineer Associate</strong><span class="desc">Official certification exam · preparing</span><span class="cert-link"></span></li>
@@ -474,7 +492,7 @@
     <div data-pane-id="en">
       <p class="note">Unofficial English translation · layout recreated from the original</p>
       <div class="doc doc-mail">
-        <div class="mail-top"><strong>Admission to 42</strong><span>1 message</span></div>
+        <img class="doc-logo gmail" src="assets/credentials/logo-gmail.png" alt="Gmail" width="240" height="70"><div class="mail-top"><strong>Admission to 42</strong><span>1 message</span></div>
         <div class="mail-from"><span><b>42 Paris</b> &lt;rentree@42.fr&gt;</span><span>September 8, 2023 at 6:33 PM</span></div>
         <span class="redact" style="width:42%"></span>
         <h6>Your results are available</h6>
@@ -500,7 +518,7 @@
       <p class="note">Unofficial English translation · layout recreated from the original</p>
       <div class="doc doc-efrei">
         <div class="doc-frame">
-          <p class="efrei-mark">efrei<span>Paris Panthéon-Assas University</span></p>
+          <p class="efrei-mark"><img class="doc-logo" src="assets/credentials/logo-efrei.png" alt="efrei" width="340" height="92"><span>Paris Panthéon-Assas University</span></p>
           <p class="caps">EFREI Paris, Grande École of digital technology<br>Having regard to the minutes of the certification panel for the 2022–2023 academic year, I, the undersigned Frédéric Meunier, certify that:</p>
           <p class="name">Mr. Mehdi ALIZADEH <span class="redact" style="width:46%"></span></p>
           <p class="caps">has met all the requirements of the theoretical and practical examinations needed to obtain the diploma of:</p>
@@ -524,7 +542,7 @@
     <div data-pane-id="en">
       <p class="note">Unofficial English translation · layout recreated from the original</p>
       <div class="doc doc-rncp">
-        <div class="rncp-head"><div class="ministry">Ministry of Labour,<br>Full Employment<br>and Integration<small>Liberty · Equality · Fraternity</small></div><div><p class="rep">French Republic</p><p class="wm">Professional Title</p></div></div>
+        <div class="rncp-head"><div class="ministry"><img class="doc-logo marianne" src="assets/credentials/logo-marianne.png" alt="" width="60" height="30">Ministry of Labour,<br>Full Employment<br>and Integration<small>Liberty · Equality · Fraternity</small></div><div><p class="rep">French Republic</p><p class="wm">Professional Title</p></div></div>
         <p>Mr. ALIZADEH Mehdi <span class="redact" style="width:34%"></span> has been awarded, by decision of the jury, the professional title of:</p>
         <p class="center"><b>Application Designer and Developer</b><br><small>(Order of April 6, 2018, published in the Official Journal of April 17, 2018)</small></p>
         <p class="center">This title is classified at level 6 of the French national framework of professional certifications,<br>in activity field 326t.</p>
@@ -543,7 +561,7 @@
     <div data-pane-id="en">
       <p class="note">Unofficial English translation · layout recreated from the original</p>
       <div class="doc doc-esiea">
-        <p class="esiea-mark">esiea<small>Engineers for useful digital technology</small></p>
+        <p class="esiea-mark"><img class="doc-logo" src="assets/credentials/logo-esiea.png" alt="esiea — Ingénieur·e·s d’un numérique utile" width="190" height="90"></p>
         <h6>Certificate of Completion</h6>
         <p>I, the undersigned, Mr. Olivier LENOIR, Director of Studies at ESIEA (School of Engineers for useful digital technology), located at 4 allée Katherine Johnson, 94200 Ivry-sur-Seine, France,</p>
         <p>certify that<br>Mr. ALIZADEH Mehdi</p>
@@ -579,7 +597,7 @@
         <p class="row"><span>born on</span><span class="redact" style="width:46%"></span></p>
         <p>and confers the degree of <i>bachelier</i>, with all the rights and privileges attached to it.</p>
         <p class="row right"><span>Issued on</span><code>September 7, 2017, Arcueil</code></p>
-        <div class="doc-cols"><span class="redact sig"></span><span class="redact sig"></span></div>
+        <div class="doc-cols bac-sign"><span class="redact sig"></span><img class="doc-logo seal" src="assets/credentials/logo-seal.png" alt="Seal of the Académie de Paris" width="128" height="192"><span class="redact sig"></span></div>
       </div>
     </div>
     <div data-pane-id="fr" lang="fr" hidden><img src="assets/french-baccalaureate.webp" width="1600" height="1132" alt="Diplôme du baccalauréat général, série scientifique, avec données personnelles masquées"></div>
