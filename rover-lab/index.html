@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111514"><title>Rover Lab — Explore. Experiment. Learn.</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("rover-lab-theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="./" aria-label="Rover Lab home"><svg viewBox="0 0 52 42" aria-hidden="true"><circle cx="26" cy="21" r="15"/><ellipse cx="26" cy="21" rx="26" ry="7" transform="rotate(-28 26 21)"/></svg><span>ROVER <b>LAB</b><small>AUTONOMOUS EXPLORATION LAB</small></span></a>
+    <nav class="project-switcher" aria-label="Choose a rover project"><a href="https://deamoncash.github.io/rover-watch-demo/" aria-label="RoverWatch — real Mars data">RoverWatch</a><a href="./" aria-current="page" aria-label="Rover Lab — fictional simulation, current project">Rover Lab</a></nav>
+    <a class="text-link" href="https://deamoncash.github.io/">← Back to portfolio</a><nav aria-label="Main navigation"><button class="tab active" data-tab="explore">Exploration</button><button class="tab" data-tab="research">Research & results</button><button class="tab" data-tab="journey">How it’s made</button></nav>
+    <a class="live-badge" href="https://rover-lab-deamoncash.onrender.com/" target="_blank" rel="noopener" title="The live server may take up to a minute to wake up"><i></i> INSTANT REPLAY · GO LIVE ↗</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Change theme">☾</button>
+  </header>
+  <main>
+  <section id="explore" class="tab-content">
+    <div class="mission-bar"><div><span class="eyebrow">TEST SITE / 01</span><h1>Learning to explore.</h1></div><p>One rover. One goal.<br>Decisions to observe.</p><span class="simulation-note">Fictional environment · MuJoCo physics</span></div>
+    <div class="workspace">
+      <section class="viewport-panel" aria-label="3D simulation">
+        <div id="viewport"><div id="webgl-error" hidden>The 3D view requires WebGL. Try a compatible browser.</div></div>
+        <div class="scene-top"><span class="scene-label"><i></i> <span id="scene-title">SECTOR A · THE CRATER</span></span><span id="sim-clock">T + 00.0 s</span></div>
+        <div class="scene-left"><span class="coordinate" id="coordinates">X −5.00 · Y 0.00</span><span class="terrain-note">GRAVITY 9.81 m/s²</span></div>
+        <div id="outcome" class="outcome" hidden><span id="outcome-icon">✓</span><h2 id="outcome-title"></h2><p id="outcome-text"></p><button id="outcome-reset">Try again ↗</button></div>
+        <div class="scene-bottom"><div class="legend"><span><i class="cyan"></i> Sensors</span><span><i class="orange"></i> Goal</span><span><i class="white"></i> Path</span></div><div class="view-actions"><button id="camera" title="Change camera view">Top view</button><button id="toggle-rays" aria-pressed="true">Sensors visible</button></div></div>
+      </section>
+      <aside class="control-panel">
+        <div class="panel-heading"><span class="eyebrow">MISSION CONTROL</span><span class="tiny-light"></span></div>
+        <h2>Your turn to explore.</h2><p class="muted">Choose a mission and watch recorded validation runs of the trained AI — loads instantly.</p><p class="field-help static-note">To drive the rover yourself or try new terrains, open the <a href="https://rover-lab-deamoncash.onrender.com/" target="_blank" rel="noopener">live simulation ↗</a>. Its server may take up to a minute to wake up.</p>
+        <label for="mission">01 <span>Mission</span></label>
+        <select id="mission"><option value="crater">Navigate around the crater</option><option value="mountain">Reach the summit</option><option value="water">Reach the “water” beacon</option></select>
+        <p id="mission-help" class="field-help">Reach the target without falling into the crater.</p>
+        <label for="policy">02 <span>Controller</span></label>
+        <select id="policy" disabled><option value="rules">Avoidance rules</option><option value="best">Trained AI · PPO (recorded)</option><option value="initial" disabled>AI before training</option><option value="early" disabled>AI · 20,000 steps</option><option value="middle" disabled>AI · 100,000 steps</option><option value="manual">Me · manual control</option><option value="direct">Direct · no avoidance</option></select>
+        <div class="settings-row"><div><label for="seed">Recorded terrain</label><input id="seed" type="number" min="0" max="2147483647" value="50000" disabled></div><button id="random-seed" title="Available in the live simulation" disabled hidden>↻</button><div><label for="speed">Playback</label><select id="speed"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></div></div>
+        <div class="main-actions"><button id="play" class="primary" disabled>▶ Start mission</button><button id="reset" class="secondary" title="Reset">↺</button></div>
+        <div id="manual-help" hidden><p>Arrow keys or WASD · Space: pause</p><div class="dpad"><button data-drive="up">↑</button><button data-drive="left">←</button><button data-drive="down">↓</button><button data-drive="right">→</button></div></div>
+        <div class="telemetry"><div class="section-line"><h3>Telemetry</h3><span>LIVE</span></div><div class="metric-grid"><div><span>Distance to target</span><strong id="distance">— <small>m</small></strong></div><div><span>Speed</span><strong id="velocity">— <small>m/s</small></strong></div><div><span>Distance traveled</span><strong id="travelled">— <small>m</small></strong></div><div><span>Reward</span><strong id="reward">—</strong></div></div><div class="sensor-caption"><span>Range sensors</span><span>0 — 4 m</span></div><div id="sensor-bars"></div><p id="sensor-explanation" class="field-help">Physical ground measurements in front of the rover.</p><div id="water-reading" hidden>Synthetic indicator : <strong>0 %</strong><small>Fictional signal; no real water detection.</small></div></div>
+        <a id="download-trace" class="text-link" href="#">Export measurements as JSON ↗</a>
+      </aside>
+    </div>
+    <section class="learning-strip"><div><span class="eyebrow">LEARNING THROUGH TRIALS</span><h2>From experience to decisions.</h2><p id="training-caption">Loading training results…</p></div><div class="learning-number"><strong id="training-steps">—</strong><span>training steps</span></div><div class="learning-number"><strong id="validation-rate">—</strong><span>validation success · 24 trials</span></div><div class="mini-chart"><svg id="mini-chart" viewBox="0 0 260 80" role="img" aria-label="Validation success rate over training"></svg><span>Measured progress · not a guarantee</span></div></section>
+  </section>
+  <section id="journey" class="tab-content journey" hidden>
+    <div class="journey-heading"><span class="eyebrow">THE ROVER LAB STORY</span><h1>How the rover learned.</h1><p>One experiment, step by step.</p></div>
+    <nav class="journey-progress" aria-label="Project steps"><div class="journey-line"></div><button data-step="0" aria-label="Step 1: Create the terrain" aria-current="step">01</button><button data-step="1" aria-label="Step 2: Build the rover">02</button><button data-step="2" aria-label="Step 3: Run the trials">03</button><button data-step="3" aria-label="Step 4: Train the AI">04</button><button data-step="4" aria-label="Step 5: Compare the results">05</button></nav>
+    <article class="journey-card"><div class="journey-copy" aria-live="polite"><span class="eyebrow" id="journey-count">STEP 01 / 05</span><h2 id="journey-title">Create the terrain.</h2><p id="journey-description">A ground surface, a crater and a goal: the world where the rover will learn.</p><div class="journey-actions"><button id="journey-prev" class="journey-previous" hidden>← Previous</button><button id="journey-next" class="primary journey-next">Next step <span aria-hidden="true">→</span></button></div></div><div class="journey-art" aria-hidden="true"><img src="journey-landscape.svg" alt=""></div></article>
+    <div class="journey-labels" aria-hidden="true"><span>The terrain</span><span>The rover</span><span>The trials</span><span>The learning</span><span>The results</span></div>
+    <p class="journey-note">A simulated experiment · No real-world robot validation</p>
+  </section>
+  <section id="research" class="tab-content" hidden>
+    <div class="research-heading"><span class="eyebrow">BEHIND THE EXPERIMENT</span><h1>Measure before drawing conclusions.</h1><p>Simulated data, separate tests, and accessible results.</p></div>
+    <div class="research-grid"><article><span class="card-number">01 / PERCEIVE</span><h2>What the rover sees</h2><p>Seven angled rays measure the ground. The controller also receives tilt, speed, wheel rotation and target direction using idealized localization.</p><p>It receives neither the terrain map nor the crater position. The displayed map is for the observer.</p></article><article><span class="card-number">02 / LEARN</span><h2>Trials that change the model</h2><p>PPO adjusts a small neural network based on its actions and rewards: making progress, reaching the target, and avoiding falls. The loaded model is frozen; playing does not retrain it.</p><p>The rule-based controller uses the same observations and controls. Multiple AI models are not needed for this first experiment.</p></article><article><span class="card-number">03 / EVALUATE</span><h2>Held-out terrain</h2><p>Training: seeds 0–9,998. Validation: 50,000–50,007 across three missions. Final test: 80,000–80,029. The model is selected using validation before the final test is examined.</p><p>Only one training seed was used. These results do not demonstrate reliability on a real robot.</p></article></div>
+    <div class="results-header"><div><span class="eyebrow">FINAL EVALUATION</span><h2>AI and rules under the same conditions.</h2></div><a class="text-link" href="data/evaluation.json" download="evaluation-rover-lab.json">Download results ↗</a></div>
+    <p id="evaluation-note">The final evaluation will appear when training is complete.</p><div class="table-wrap"><table><thead><tr><th>Mission</th><th>Controller</th><th>Successes</th><th>95% interval</th><th>Falls</th><th>Average time</th></tr></thead><tbody id="results-body"></tbody></table></div>
+    <div class="research-grid two"><article><span class="card-number">PROGRESS</span><h2>A curve based on trials</h2><svg id="large-chart" viewBox="0 0 640 230" role="img" aria-label="Validation success curve"></svg><p>Each point represents 24 episodes per evaluation. The curve can rise, plateau or fall.</p></article><article><span class="card-number">SCOPE</span><h2>What this experiment demonstrates</h2><ul><li>Navigation within a small family of synthetic terrains.</li><li>One model trained on all three missions; rules provide a comparison.</li><li>“Water”: a mathematical signal around a known target, not a water discovery.</li><li>Terrain without vegetation, dust, wear or sensor failures.</li><li>Earth gravity and simplified materials; no planetary realism is claimed.</li></ul></article></div>
+    <p class="sources">Open-source components : <a href="https://mujoco.readthedocs.io/en/stable/python.html" target="_blank" rel="noreferrer">MuJoCo</a> · <a href="https://gymnasium.farama.org/" target="_blank" rel="noreferrer">Gymnasium</a> · <a href="https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html" target="_blank" rel="noreferrer">Stable-Baselines3 / PPO</a> · <a href="https://threejs.org/" target="_blank" rel="noreferrer">Three.js</a></p>
+  </section>
+  <div id="error" role="alert" hidden></div>
+  </main>
+  <footer><span>ROVER LAB <b>/</b> OBSERVE · EXPERIMENT · LEARN</span><span>Fictional simulation. Results measured in this simulation.</span></footer>
+  <script src="theme.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
