@@ -129,8 +129,8 @@ const knowledge = [
     "id": "certificates",
     "source": "Portfolio · Certificates",
     "sourceFr": "Portfolio · Certificats",
-    "en": "Mehdi completed Building with the Claude API (Anthropic, December 2026), a Databricks Data Engineer Associate preparation course (Udemy, November 2026), the Python for Machine Learning & Data Science Masterclass (Udemy, 2026) and the Complete Python Bootcamp (Udemy, 2022). He is preparing the official Databricks Certified Data Engineer Associate exam, which is not yet passed.",
-    "fr": "Mehdi a suivi Building with the Claude API (Anthropic, décembre 2026), une préparation à la certification Databricks Data Engineer Associate (Udemy, novembre 2026), le Python for Machine Learning & Data Science Masterclass (Udemy, 2026) et le Complete Python Bootcamp (Udemy, 2022). Il prépare l’examen officiel Databricks Certified Data Engineer Associate, pas encore obtenu."
+    "en": "Mehdi completed Building with the Claude API (Anthropic, December 2026), a Databricks Data Engineer Associate preparation course (Udemy, November 2026), the Python for Machine Learning & Data Science Masterclass (Udemy, 2026) and the Complete Python Bootcamp (Udemy, 2022). He is currently preparing the Databricks Certified Generative AI Engineer Associate and the AWS Certified Solutions Architect – Associate certifications, which are not yet obtained.",
+    "fr": "Mehdi a suivi Building with the Claude API (Anthropic, décembre 2026), une préparation à la certification Databricks Data Engineer Associate (Udemy, novembre 2026), le Python for Machine Learning & Data Science Masterclass (Udemy, 2026) et le Complete Python Bootcamp (Udemy, 2022). Il prépare actuellement les certifications Databricks Certified Generative AI Engineer Associate et AWS Certified Solutions Architect – Associate, pas encore obtenues."
   },
   {
     "id": "academic",
