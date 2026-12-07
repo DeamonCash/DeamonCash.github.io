@@ -643,22 +643,29 @@
   <section class="chat" id="assistant" aria-labelledby="chat-title" inert aria-hidden="true">
     <header class="chat-header">
       <span class="orb3d" aria-hidden="true"><i class="ring back"></i><b class="sphere"></b><i class="ring front"></i></span>
-      <div><h2 id="chat-title">Ask my portfolio</h2><p>Questions about my work and projects</p></div>
+      <div class="chat-title"><h2 id="chat-title">Ask my portfolio</h2><p><span class="live-dot"></span>Answers from my public work</p></div>
       <span class="mode" id="mode" role="status">Gemini</span>
-      <button type="button" class="minimize" id="minimize" aria-label="Minimize chat">−</button>
+      <button type="button" class="minimize" id="minimize" aria-label="Minimize chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
     </header>
-    <div class="messages" id="messages" role="log" aria-label="Chat messages"></div>
-    <div class="compose">
-      <div class="suggestions" aria-label="Suggested questions">
-        <button data-chat data-question="How was NOVA built?">How was NOVA built?</button>
-        <button data-chat data-question="What did Mehdi do at Société Générale?">Work at Société Générale</button>
-        <button data-chat data-question="What data does the NOVA demo use?">NOVA demo data</button>
+    <div class="chat-body">
+      <div class="chat-welcome">
+        <div class="welcome-orb"><span class="orb3d" aria-hidden="true"><i class="ring back"></i><b class="sphere"></b><i class="ring front"></i></span></div>
+        <p class="welcome-hi">Hi, I’m Mehdi’s AI.</p>
+        <p class="welcome-sub">Ask me anything about his experience, projects or education.</p>
+        <div class="suggestions" aria-label="Suggested questions">
+          <button type="button" data-chat data-question="What has Mehdi built with AI?"><span class="s-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span><span><b>What has he built with AI?</b><small>Projects &amp; prototypes</small></span><i>→</i></button>
+          <button type="button" data-chat data-question="What is Mehdi's background in data and AI?"><span class="s-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>His data &amp; AI background</b><small>Experience &amp; education</small></span><i>→</i></button>
+          <button type="button" data-chat data-question="What are Mehdi's strongest technical skills?"><span class="s-icon"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span><b>Strongest technical skills</b><small>Tools &amp; stack</small></span><i>→</i></button>
+        </div>
       </div>
+      <div class="messages" id="messages" role="log" aria-label="Chat messages"></div>
+    </div>
+    <div class="compose">
       <form id="chat-form">
-        <input id="question" name="question" required maxlength="600" autocomplete="off" placeholder="Ask about a project or the resume…" aria-label="Your question">
-        <button type="submit" id="send" aria-label="Send question">↑</button>
+        <input id="question" name="question" required maxlength="600" autocomplete="off" placeholder="Ask about a project, a role, a skill…" aria-label="Your question">
+        <button type="submit" id="send" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
       </form>
-      <p class="scope">Gemini processes your question. Please avoid personal information.</p>
+      <p class="scope">Powered by Gemini · Please avoid sharing personal information.</p>
     </div>
   </section>
   <button type="button" id="mascot-toggle" class="mascot-toggle" aria-controls="assistant" aria-expanded="false" aria-label="Open portfolio assistant">
