@@ -23,7 +23,7 @@
 
 <header class="topbar" id="topbar">
   <a class="brand" href="#top" aria-label="Mehdi Alizadeh, back to top">
-    <span class="brand-mark" aria-hidden="true"><i></i></span>
+    <span class="planet3d" aria-hidden="true"><i class="ring back"></i><b class="sphere"></b><i class="ring front"></i><i class="moon"></i></span>
     <span class="brand-name">Mehdi Alizadeh</span>
   </a>
   <nav class="nav" aria-label="Main">
@@ -71,18 +71,39 @@
       </svg>
       <img class="portrait" src="assets/portrait-mehdi-accueil.webp" alt="" width="1080" height="1044" fetchpriority="high">
     </div>
-    <div class="chip chip-a"><span>PySpark</span><b>Delta Lake</b></div>
-    <div class="chip chip-b"><span>EN · FR</span><b>Bilingual</b></div>
+    <div class="chip chip-a"><span class="chip-flags"><svg class="flag" viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0 1.15h19M0 2.7h19M0 4.23h19M0 5.77h19M0 7.3h19M0 8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg></span><div><b>U.S. citizen</b><span>No sponsorship needed</span></div></div>
+    <div class="chip chip-b"><span class="chip-flags"><svg class="flag" viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0 1.15h19M0 2.7h19M0 4.23h19M0 5.77h19M0 7.3h19M0 8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ed2939"/></svg></span><div><b>Bilingual</b><span>English · French</span></div></div>
   </div>
 </section>
 
 <!-- ============ PROOF ============ -->
 <section class="proof" aria-label="Highlights">
   <div class="proof-grid">
-    <div class="stat reveal"><b data-count="4">4</b><span>yrs</span><p>at <strong>Société Générale</strong>, a global bank — data quality, analytics, big data and AI</p></div>
-    <div class="stat reveal"><b data-count="3">3</b><span>roles</span><p><strong>KYC data quality</strong> → <strong>HR data analysis</strong> → <strong>big data engineering</strong></p></div>
-    <div class="stat reveal"><b data-count="3">3</b><span>countries of study</span><p class="flags"><span><svg class="flag" viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0 1.15h19M0 2.7h19M0 4.23h19M0 5.77h19M0 7.3h19M0 8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg><strong>U.S.</strong></span><span><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ed2939"/></svg><strong>France</strong></span><span><svg class="flag" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#a51931"/><rect y="1" width="9" height="4" fill="#f4f5f8"/><rect y="2" width="9" height="2" fill="#2d2a4a"/></svg><strong>Thailand</strong></span></p></div>
-    <div class="stat reveal"><b data-count="3">3</b><span>degrees</span><p><strong>Engineering</strong> (ESIEA) · <strong>Bachelor</strong> (EFREI) · <strong>Associate of Science</strong> (San Jacinto)</p></div>
+    <div class="stat stat-sg reveal">
+      <div class="stat-top"><svg class="sg-logo" viewBox="0 0 40 40" aria-label="Société Générale"><rect width="40" height="20" fill="#e9041e"/><rect y="20" width="40" height="20" fill="#000"/><rect x="7" y="18" width="26" height="4" fill="#fff"/></svg><b data-count="4">4</b><span>years</span></div>
+      <p>at <strong>Société Générale</strong><br>a global bank</p>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-top"><b data-count="3">3</b><span>roles</span></div>
+      <p class="stat-cap">at Société Générale, step by step</p>
+      <ol class="ladder">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.4-4.6"/></svg><span>Data Quality / KYC</span><small>2022</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Data Analyst — HR</span><small>2023</small></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5.5M4.5 12v6.5c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V12"/></svg><span>Big Data Engineer</span><small>2024</small></li>
+      </ol>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-top"><b data-count="3">3</b><span>countries of study</span></div>
+      <ul class="flags"><li><svg class="flag" viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><path d="M0 1.15h19M0 2.7h19M0 4.23h19M0 5.77h19M0 7.3h19M0 8.85h19" stroke="#fff" stroke-width=".77"/><rect width="7.6" height="5.38" fill="#3c3b6e"/></svg><strong>United States</strong></li><li><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ed2939"/></svg><strong>France</strong></li><li><svg class="flag" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#a51931"/><rect y="1" width="9" height="4" fill="#f4f5f8"/><rect y="2" width="9" height="2" fill="#2d2a4a"/></svg><strong>Thailand</strong></li></ul>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-top"><b data-count="3">3</b><span>degrees</span></div>
+      <ul class="degrees">
+        <li><img src="assets/credentials/logo-esiea-blue.png" alt="" width="264" height="156"><span><strong>Master’s-level Engineering</strong>AI &amp; Data Science, Finance · ESIEA</span></li>
+        <li><img src="assets/credentials/logo-efrei-dome.png" alt="" width="84" height="90"><span><strong>Bachelor</strong>Software Development &amp; Data · EFREI</span></li>
+        <li><img src="assets/credentials/logo-sj-seal.png" alt="" width="176" height="196"><span><strong>Associate of Science</strong>Engineering · San Jacinto College</span></li>
+      </ul>
+    </div>
   </div>
   <div class="marquee" id="marquee" aria-label="Tools I work with. Hover left or right to steer.">
     <div class="marquee-track" id="marquee-track">
@@ -91,18 +112,28 @@
   </div>
 </section>
 
-<!-- ============ CREDENTIALS AT A GLANCE ============ -->
+<!-- ============ DEGREES & CERTIFICATES ============ -->
 <section class="glance" aria-labelledby="glance-title">
-  <div class="glance-head reveal">
-    <h2 id="glance-title" class="mini-title">Degrees &amp; certificates</h2>
-    <a href="#education">All education &amp; certificates ↓</a>
+  <h2 id="glance-title" class="sr-only">Degrees and certificates</h2>
+  <div class="glance-block reveal">
+    <div class="glance-head"><h3 class="mini-title">Degrees &amp; studies</h3><a href="#education">Education details ↓</a></div>
+    <div class="glance-row">
+      <button type="button" class="g-card" data-credential="esiea-attestation"><span class="badge"><img src="assets/credentials/logo-esiea-blue.png" alt="" width="264" height="156"></span><span class="g-kind">2026 · Engineering degree</span><strong>ESIEA</strong><span class="g-desc">Master’s-level, AI &amp; Data Science, Finance</span><i>View ↗</i></button>
+      <button type="button" class="g-card" data-credential="kmutt-certificate"><span class="badge"><img src="assets/credentials/logo-kmutt-mark.png" alt="" width="104" height="142"></span><span class="g-kind">2024 · Exchange</span><strong>KMUTT</strong><span class="g-desc">AI exchange program, Thailand</span><i>View ↗</i></button>
+      <button type="button" class="g-card" data-credential="42-acceptance"><span class="badge badge-42"><b>42</b></span><span class="g-kind">2023 · Admission</span><strong>42 Paris</strong><span class="g-desc">Accepted after the Piscine</span><i>View ↗</i></button>
+      <button type="button" class="g-card" data-credential="efrei-diploma"><span class="badge"><img src="assets/credentials/logo-efrei-dome.png" alt="" width="84" height="90"></span><span class="g-kind">2023 · Bachelor</span><strong>EFREI</strong><span class="g-desc">Software Development &amp; Data</span><i>View ↗</i></button>
+      <button type="button" class="g-card" data-credential="san-jacinto-diploma"><span class="badge"><img src="assets/credentials/logo-sj-seal.png" alt="" width="176" height="196"></span><span class="g-kind">2022 · Associate degree</span><strong>San Jacinto</strong><span class="g-desc">Associate of Science, Engineering</span><i>View ↗</i></button>
+    </div>
   </div>
-  <div class="glance-row">
-    <button type="button" class="g-card reveal" data-credential="esiea-attestation"><span class="g-kind">Engineering degree · 2026</span><strong>ESIEA</strong><span>Master’s-level, AI &amp; Data Science</span><i>View ↗</i></button>
-    <button type="button" class="g-card reveal" data-credential="efrei-diploma"><span class="g-kind">Bachelor · 2023</span><strong>EFREI</strong><span>Software Development &amp; Data</span><i>View ↗</i></button>
-    <a class="g-card reveal" href="https://academy.claude.com/verify/e2c39cba1080d090201f908420817f07" target="_blank" rel="noopener noreferrer"><span class="g-kind">Certificate · 2026</span><strong>Claude API</strong><span>Anthropic · tool use, RAG, MCP, agents</span><i>Verify ↗</i></a>
-    <a class="g-card g-pending reveal" href="#training"><span class="g-kind">In progress</span><strong>Databricks</strong><span>Data Engineer Associate certification</span><i>Details ↓</i></a>
-    <button type="button" class="g-card reveal" data-credential="42-acceptance"><span class="g-kind">Admission · 2023</span><strong>42 Paris</strong><span>Accepted after the Piscine</span><i>View ↗</i></button>
+  <div class="glance-block reveal">
+    <div class="glance-head"><h3 class="mini-title">Certificates</h3></div>
+    <div class="glance-row">
+      <div class="g-card g-pending"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#ff3621" stroke-width="3" stroke-linejoin="round"><path d="M20 8 33 15 20 22 7 15Z" fill="#ff3621"/><path d="M7 20.5 20 27.5 33 20.5"/><path d="M7 26 20 33 33 26"/></g></svg></span><span class="g-kind">In progress</span><strong>Databricks</strong><span class="g-desc">Certified Data Engineer Associate exam</span><i class="muted">Preparing</i></div>
+      <a class="g-card" href="https://academy.claude.com/verify/e2c39cba1080d090201f908420817f07" target="_blank" rel="noopener noreferrer"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#d97757" stroke-width="3.2" stroke-linecap="round"><path d="M20 6v28M6 20h28M10 10l20 20M30 10 10 30M14 7.5l12 25M26 7.5l-12 25M7.5 14l25 12M7.5 26l25-12"/></g><circle cx="20" cy="20" r="4" fill="#fff"/></svg></span><span class="g-kind">Dec 2026 · Anthropic</span><strong>Claude API</strong><span class="g-desc">Tool use, RAG, MCP and agents</span><i>Verify ↗</i></a>
+      <a class="g-card" href="https://www.udemy.com/certificate/UC-a2679225-9622-462d-a7d9-0be806ca043e/" target="_blank" rel="noopener noreferrer"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#ff3621" stroke-width="3" stroke-linejoin="round"><path d="M20 8 33 15 20 22 7 15Z" fill="#ff3621"/><path d="M7 20.5 20 27.5 33 20.5"/><path d="M7 26 20 33 33 26"/></g></svg></span><span class="g-kind">Nov 2026 · Udemy</span><strong>Databricks prep</strong><span class="g-desc">Spark SQL, PySpark, Delta Lake, Lakeflow</span><i>Verify ↗</i></a>
+      <a class="g-card" href="https://www.udemy.com/certificate/UC-3bb00277-aadc-471a-bc36-e1c55f91fa7e/" target="_blank" rel="noopener noreferrer"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 30 11.5 20 17 10 11.5Z" fill="#a435f0"/><path d="M12 17v8a8 8 0 0 0 16 0v-8" fill="none" stroke="#a435f0" stroke-width="4.2" stroke-linecap="round"/></svg></span><span class="g-kind">Nov 2026 · Udemy</span><strong>Python for ML</strong><span class="g-desc">Machine Learning &amp; Data Science Masterclass</span><i>Verify ↗</i></a>
+      <a class="g-card" href="https://www.udemy.com/certificate/UC-1d11c0c8-5aeb-42a5-9d2f-fe4a362cbb2e/" target="_blank" rel="noopener noreferrer"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 30 11.5 20 17 10 11.5Z" fill="#a435f0"/><path d="M12 17v8a8 8 0 0 0 16 0v-8" fill="none" stroke="#a435f0" stroke-width="4.2" stroke-linecap="round"/></svg></span><span class="g-kind">Nov 2022 · Udemy</span><strong>Python Bootcamp</strong><span class="g-desc">The Complete Python Bootcamp</span><i>Verify ↗</i></a>
+    </div>
   </div>
 </section>
 
@@ -380,16 +411,6 @@
     </article>
   </div>
 
-  <div class="training reveal" id="training">
-    <h3 class="mini-title">Courses &amp; certificates</h3>
-    <ul class="certs">
-      <li class="cert cert-pending"><span class="state pending">In progress</span><strong>Databricks Certified Data Engineer Associate</strong><span class="desc">Official certification exam · preparing</span><span class="cert-link"></span></li>
-      <li class="cert"><span class="state done">Completed</span><strong>Building with the Claude API</strong><span class="desc">Anthropic · Dec 2026 · prompt evaluation, tool use, RAG, MCP, agents</span><a class="cert-link" href="https://academy.claude.com/verify/e2c39cba1080d090201f908420817f07" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
-      <li class="cert"><span class="state done">Completed</span><strong>Databricks Data Engineer Associate — Preparation</strong><span class="desc">Udemy · Nov 2026 · Spark SQL, PySpark, Delta Lake, Lakeflow</span><a class="cert-link" href="https://www.udemy.com/certificate/UC-a2679225-9622-462d-a7d9-0be806ca043e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
-      <li class="cert"><span class="state done">Completed</span><strong>Python for Machine Learning &amp; Data Science Masterclass</strong><span class="desc">Udemy · Nov 2026</span><a class="cert-link" href="https://www.udemy.com/certificate/UC-3bb00277-aadc-471a-bc36-e1c55f91fa7e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
-      <li class="cert"><span class="state done">Completed</span><strong>Complete Python Bootcamp</strong><span class="desc">Udemy · Nov 2022 · Jose Portilla, Pierian Training</span><a class="cert-link" href="https://www.udemy.com/certificate/UC-1d11c0c8-5aeb-42a5-9d2f-fe4a362cbb2e/" target="_blank" rel="noopener noreferrer">Verify ↗</a></li>
-    </ul>
-  </div>
 </section>
 
 <!-- ============ RESUME ============ -->
@@ -428,10 +449,11 @@
     </div>
     <div class="contact-visual reveal" aria-hidden="true">
       <div class="porthole">
+        <div class="porthole-halo"></div>
         <div class="porthole-disc"></div>
-        <svg class="contact-orbit orbit-back" viewBox="0 0 400 400"><defs><clipPath id="clip-back"><rect x="-50" y="-50" width="500" height="250"/></clipPath></defs><g clip-path="url(#clip-back)"><ellipse cx="200" cy="200" rx="196" ry="70"/><g class="csat"><circle r="5"/></g></g></svg>
+        <svg class="contact-orbit orbit-back" viewBox="0 0 400 400"><defs><clipPath id="clip-back"><rect x="-60" y="-60" width="520" height="260"/></clipPath><linearGradient id="g-clip-back" x1="0" x2="1"><stop offset="0" stop-color="#5b6cff" stop-opacity=".15"/><stop offset=".5" stop-color="#b9c3ff"/><stop offset="1" stop-color="#5b6cff" stop-opacity=".15"/></linearGradient></defs><g clip-path="url(#clip-back)"><ellipse class="ring-glow" cx="200" cy="200" rx="196" ry="66" stroke="url(#g-clip-back)"/><ellipse class="ring-main" cx="200" cy="200" rx="196" ry="66" stroke="url(#g-clip-back)"/><ellipse class="ring-dash" cx="200" cy="200" rx="176" ry="58"/><g class="csat"><circle r="5.5"/></g><g class="csat csat2"><circle r="3"/></g></g></svg>
         <div class="porthole-pop"><img src="assets/portrait-mehdi-contact.webp" alt="" width="825" height="929" loading="lazy"></div>
-        <svg class="contact-orbit orbit-front" viewBox="0 0 400 400"><defs><clipPath id="clip-front"><rect x="-50" y="200" width="500" height="250"/></clipPath></defs><g clip-path="url(#clip-front)"><ellipse cx="200" cy="200" rx="196" ry="70"/><g class="csat"><circle r="5"/></g></g></svg>
+        <svg class="contact-orbit orbit-front" viewBox="0 0 400 400"><defs><clipPath id="clip-front"><rect x="-60" y="200" width="520" height="260"/></clipPath><linearGradient id="g-clip-front" x1="0" x2="1"><stop offset="0" stop-color="#5b6cff" stop-opacity=".15"/><stop offset=".5" stop-color="#b9c3ff"/><stop offset="1" stop-color="#5b6cff" stop-opacity=".15"/></linearGradient></defs><g clip-path="url(#clip-front)"><ellipse class="ring-glow" cx="200" cy="200" rx="196" ry="66" stroke="url(#g-clip-front)"/><ellipse class="ring-main" cx="200" cy="200" rx="196" ry="66" stroke="url(#g-clip-front)"/><ellipse class="ring-dash" cx="200" cy="200" rx="176" ry="58"/><g class="csat"><circle r="5.5"/></g><g class="csat csat2"><circle r="3"/></g></g></svg>
         <span class="porthole-chip"><span class="pulse"></span>Available · U.S. roles</span>
       </div>
     </div>
@@ -620,7 +642,7 @@
 <aside class="chat-dock" aria-label="Portfolio assistant">
   <section class="chat" id="assistant" aria-labelledby="chat-title" inert aria-hidden="true">
     <header class="chat-header">
-      <span class="chat-orb" aria-hidden="true"></span>
+      <span class="orb3d" aria-hidden="true"><i class="ring back"></i><b class="sphere"></b><i class="ring front"></i></span>
       <div><h2 id="chat-title">Ask my portfolio</h2><p>Questions about my work and projects</p></div>
       <span class="mode" id="mode" role="status">Gemini</span>
       <button type="button" class="minimize" id="minimize" aria-label="Minimize chat">−</button>
@@ -640,8 +662,8 @@
     </div>
   </section>
   <button type="button" id="mascot-toggle" class="mascot-toggle" aria-controls="assistant" aria-expanded="false" aria-label="Open portfolio assistant">
-    <span class="chat-orb" aria-hidden="true"></span>
-    <span class="mascot-label">Ask about my work</span>
+    <span class="orb3d" aria-hidden="true"><i class="ring back"></i><b class="sphere"></b><i class="ring front"></i></span>
+    <span class="mascot-label"><b>Ask my AI</b><small>about my work</small></span>
   </button>
 </aside>
 <dialog id="source-dialog">

@@ -2,24 +2,27 @@
 .chat-dock { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; font-family: var(--sans); }
 .chat-dock *, #source-dialog * { box-sizing: border-box; }
 
-.chat-orb {
-  position: relative; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0, #c9d0ff 30%, var(--blue) 75%);
-  box-shadow: 0 0 14px -2px var(--blue);
-}
-.chat-orb::after { content: ""; position: absolute; inset: 7px -6px; border: 1.2px solid currentColor; border-radius: 50%; transform: rotate(-22deg); opacity: .7; animation: orb 8s linear infinite; }
-@keyframes orb { to { transform: rotate(338deg); } }
+.orb3d { width: 26px; height: 26px; }
+.orb3d .ring { border-color: #9aa9ff; }
+.orb3d .sphere { background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,0) 30%), radial-gradient(circle at 70% 78%, rgba(160,120,255,.9), rgba(160,120,255,0) 50%), radial-gradient(circle at 40% 35%, #6f7dff 0%, #2b2f8f 55%, #0b0c24 100%); box-shadow: inset -3px -4px 8px rgba(0,0,0,.5), 0 0 16px -2px rgba(125,143,255,.8); }
 
 .mascot-toggle {
-  display: flex; align-items: center; gap: 12px; margin-left: auto;
-  height: 52px; padding: 0 20px 0 16px; border-radius: 999px; cursor: pointer;
-  background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
-  box-shadow: 0 18px 40px -16px rgba(0,0,0,.45);
+  position: relative; display: flex; align-items: center; gap: 14px; margin-left: auto;
+  height: 58px; padding: 0 22px 0 18px; border-radius: 999px; cursor: pointer; isolation: isolate;
+  background: linear-gradient(160deg, #1b1d2a, #0d0e14); color: #f1ede4; border: 0;
+  box-shadow: 0 20px 44px -18px rgba(35, 40, 120, .8), inset 0 1px 0 rgba(255,255,255,.12);
   font: 500 14px/1 var(--sans);
-  transition: transform .35s var(--ease), background .3s;
+  transition: transform .4s var(--ease), box-shadow .4s;
 }
-.mascot-toggle:hover { transform: translateY(-2px); background: var(--blue); border-color: var(--blue); color: #fff; }
-.mascot-toggle[aria-expanded="true"] .mascot-label::after { content: " ×"; }
+.mascot-toggle::before { content: ""; position: absolute; inset: -1.5px; z-index: -1; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--ang, 0deg), #7d8fff, transparent 30%, #c6b6ff 55%, transparent 80%, #7d8fff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: border-spin 5s linear infinite; }
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes border-spin { to { --ang: 360deg; } }
+.mascot-toggle:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -18px rgba(80, 90, 255, .9), inset 0 1px 0 rgba(255,255,255,.15); }
+.mascot-toggle:hover .orb3d .sphere { animation: wobble 1.2s var(--ease); }
+.mascot-label { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.mascot-label b { font: 400 19px/1 var(--serif); letter-spacing: -.01em; }
+.mascot-label small { font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #a9b3ff; }
+.mascot-toggle[aria-expanded="true"] .mascot-label small::after { content: " · close"; }
 
 .chat {
   position: absolute; right: 0; bottom: 66px;
@@ -35,8 +38,7 @@
 .chat-dock[data-open] .chat { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
 
 .chat-header { display: flex; align-items: center; gap: 12px; padding: 18px 18px 16px; border-bottom: 1px solid var(--line); }
-.chat-header .chat-orb { width: 30px; height: 30px; color: var(--blue); }
-.chat-header .chat-orb::after { inset: 10px -7px; }
+.chat-header .orb3d { width: 30px; height: 30px; margin-right: 6px; }
 .chat-header h2 { margin: 0 0 2px; font: 400 24px/1 var(--serif); }
 .chat-header p { margin: 0; font-size: 12px; color: var(--muted); }
 .chat-dock .mode { margin-left: auto; font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); background: var(--blue-soft); padding: 6px 8px; border-radius: 999px; }
@@ -75,5 +77,5 @@
 
 @media (max-width: 760px) {
   .mascot-label { display: none; }
-  .mascot-toggle { width: 52px; padding: 0; justify-content: center; }
+  .mascot-toggle { width: 58px; padding: 0; justify-content: center; }
 }
