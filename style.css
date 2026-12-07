@@ -603,3 +603,36 @@ html, body { overflow-x: clip; }
   .edu-card { flex: 0 0 min(300px, 72%); scroll-snap-align: start; }
   .edu-card.open { flex-basis: min(420px, 88%); }
 }
+
+/* ---------- Optional hero loop (see GUIDE_VIDEO_HERO.md) ---------- */
+.hero-loop { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; object-fit: cover; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.4s var(--ease);
+  mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); }
+.hero-loop.ready { opacity: 1; }
+.orbit-stage[data-loop="replace"] .planet, .orbit-stage[data-loop="replace"] .orbits { opacity: 0; transition: opacity 1.2s var(--ease); }
+
+/* ---------- Experience v3.7: cut between companies, light changes colour in the gap ---------- */
+.rail-base { display: none; }
+.company-small::before { display: none !important; }
+.exp-rail { --gap-c: #e3a6ff; }
+[data-theme="dark"] .exp-rail { --gap-c: #e9b8ff; }
+.exp-rail .timeline::before { content: ""; position: absolute; left: var(--seg-x, 5.5px); top: var(--seg-top, 14px); height: var(--seg-h, 0px); width: 1px; translate: -50% 0; background: var(--line-2); }
+.exp-rail .company-small .timeline::after { content: ""; position: absolute; left: var(--seg-x, 5.5px); top: var(--seg-top, 14px); height: 90px; width: 1px; translate: -50% 0; background: linear-gradient(var(--line-2), transparent); }
+.timeline-glow { background: linear-gradient(to bottom, transparent 0, var(--glow-c) 60px, var(--glow-c) var(--gs, 9999px), color-mix(in srgb, var(--gap-c) 55%, transparent) calc(var(--gs, 9999px) + 24px), color-mix(in srgb, var(--gap-c) 55%, transparent) calc(var(--ge, 9999px) - 24px), var(--glow-c) var(--ge, 9999px)); }
+.exp-rail.in-gap .timeline-glow i { background: var(--gap-c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gap-c) 22%, transparent), 0 0 16px 2px color-mix(in srgb, var(--gap-c) 55%, transparent); }
+
+/* ---------- Certificates slider ---------- */
+.glance-head .slider-nav { display: flex; gap: 8px; }
+.slide-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; transition: background .25s, color .25s, border-color .25s, opacity .25s; }
+.slide-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.slide-btn:hover:not(:disabled) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.slide-btn:disabled { opacity: .3; cursor: default; }
+.glance-row.cert-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; gap: 12px; padding: 6px 4px 14px; margin: -6px -4px 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+.glance-row.cert-slider.at-end { -webkit-mask-image: none; mask-image: none; }
+.cert-slider::-webkit-scrollbar { display: none; }
+.cert-slider .g-card { flex: 0 0 calc((100% - 4 * 12px) / 4.4); scroll-snap-align: start; }
+@media (max-width: 1080px) { .cert-slider .g-card { flex-basis: calc((100% - 2 * 12px) / 2.4); } }
+@media (max-width: 760px) { .cert-slider .g-card { flex-basis: 72%; } .glance-row.cert-slider { margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 12px; } }
+.badge-wide { background: #3b8fd9; }
+@media (max-width: 1080px) { .exp-rail .company-head { padding-left: 38px; } }
+@media (max-width: 760px) { .exp-rail .company-head { padding-left: 30px; } }

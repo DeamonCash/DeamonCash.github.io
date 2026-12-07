@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3.5">
-<link rel="stylesheet" href="credentials.css?v=3.5">
-<link rel="stylesheet" href="assistant.css?v=3.5">
+<link rel="stylesheet" href="style.css?v=3.7">
+<link rel="stylesheet" href="credentials.css?v=3.7">
+<link rel="stylesheet" href="assistant.css?v=3.7">
 <script>try{const t=localStorage.getItem('portfolio-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
@@ -62,6 +62,8 @@
 
   <div class="hero-visual" aria-hidden="true">
     <div class="orbit-stage" id="orbit-stage">
+      <!-- Optional hero loop (Higgsfield etc.). Inactive until data-enabled="true" and assets/hero-loop.mp4 exists. data-mode: "background" (behind the planet) or "replace" (hides the static planet and orbits). -->
+      <video class="hero-loop" id="hero-loop" data-enabled="false" data-mode="background" data-src="assets/hero-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <img class="planet" src="assets/planet.png" alt="" width="1400" height="933">
       <svg class="orbits" viewBox="0 0 600 600">
         <ellipse class="o1" cx="300" cy="300" rx="285" ry="92" />
@@ -99,7 +101,7 @@
     <div class="stat reveal">
       <div class="stat-top"><b data-count="3">3</b><span>degrees</span></div>
       <ul class="degrees">
-        <li><img src="assets/credentials/logo-esiea-blue.png" alt="" width="264" height="156"><span><strong>Master’s-level Engineering</strong>AI &amp; Data Science, Finance · ESIEA</span></li>
+        <li><img src="assets/credentials/logo-esiea-blue2.png" alt="" width="248" height="142"><span><strong>Master’s-level Engineering</strong>AI &amp; Data Science, Finance · ESIEA</span></li>
         <li><img src="assets/credentials/logo-efrei-dome.png" alt="" width="84" height="90"><span><strong>Bachelor</strong>Software Development &amp; Data · EFREI</span></li>
         <li><img src="assets/credentials/logo-sj-seal.png" alt="" width="176" height="196"><span><strong>Associate of Science</strong>Engineering · San Jacinto College</span></li>
       </ul>
@@ -123,7 +125,7 @@
     <div class="glance-head"><h3 class="mini-title">Degrees &amp; studies</h3></div>
     <div class="edu-row">
       <article class="g-card edu-card">
-        <span class="badge badge-wide"><img src="assets/credentials/logo-esiea-blue.png" alt="" width="264" height="156"></span><span class="g-kind">2026 · Engineering degree</span><strong>ESIEA</strong><span class="g-desc">Master’s-level, AI &amp; Data Science, Finance</span>
+        <span class="badge badge-wide"><img src="assets/credentials/logo-esiea-blue2.png" alt="" width="248" height="142"></span><span class="g-kind">2026 · Engineering degree</span><strong>ESIEA</strong><span class="g-desc">Master’s-level, AI &amp; Data Science, Finance</span>
         <div class="edu-more"><div class="edu-more-in"><dl><dt>Degree</dt><dd>Master’s-level Engineering Degree, AI &amp; Data Science</dd><dt>Minor</dt><dd>Finance</dd><dt>Years</dt><dd>2023 — 2026</dd><dt>Where</dt><dd>Ivry-sur-Seine, France</dd></dl><div class="edu-proof"><button type="button" data-credential="esiea-attestation">Attestation</button></div><a class="rank" href="https://etudiant.lefigaro.fr/etudes/ecoles-ingenieurs/classement-informatique/" target="_blank" rel="noopener noreferrer">#5 in France · Le Figaro Étudiant ↗</a></div></div>
         <button type="button" class="g-toggle" aria-expanded="false"><span>Details</span><b aria-hidden="true">+</b></button>
       </article>
@@ -151,9 +153,10 @@
     <p class="also">Also · <strong>French Baccalaureate</strong> (2017), science track, engineering sciences — Académie de Paris · <button type="button" data-credential="french-baccalaureate">View diploma ↗</button></p>
   </div>
   <div class="glance-block reveal">
-    <div class="glance-head"><h3 class="mini-title">Certificates</h3></div>
-    <div class="glance-row">
-      <div class="g-card g-pending"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#ff3621" stroke-width="3" stroke-linejoin="round"><path d="M20 8 33 15 20 22 7 15Z" fill="#ff3621"/><path d="M7 20.5 20 27.5 33 20.5"/><path d="M7 26 20 33 33 26"/></g></svg></span><span class="g-kind">In progress</span><strong>Databricks</strong><span class="g-desc">Certified Data Engineer Associate exam</span><i class="muted">Preparing</i></div>
+    <div class="glance-head"><h3 class="mini-title">Certificates</h3><div class="slider-nav"><button type="button" class="slide-btn" data-slide="-1" aria-label="Previous certificates"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="slide-btn" data-slide="1" aria-label="Next certificates"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="glance-row cert-slider" id="cert-slider">
+      <div class="g-card g-pending"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="21" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" fill="#232f3e">aws</text><path d="M8 26.5c7 4.4 17 4.4 24 0" fill="none" stroke="#ff9900" stroke-width="2.6" stroke-linecap="round"/><path d="M29 24.3l3.6 2-1.4 3.8" fill="none" stroke="#ff9900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="g-kind">In progress</span><strong>AWS</strong><span class="g-desc">Certified Solutions Architect – Associate</span><i class="muted">Preparing</i></div>
+      <div class="g-card g-pending"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#ff3621" stroke-width="3" stroke-linejoin="round"><path d="M20 8 33 15 20 22 7 15Z" fill="#ff3621"/><path d="M7 20.5 20 27.5 33 20.5"/><path d="M7 26 20 33 33 26"/></g></svg></span><span class="g-kind">In progress</span><strong>Databricks</strong><span class="g-desc">Certified Generative AI Engineer Associate</span><i class="muted">Preparing</i></div>
       <a class="g-card" href="https://academy.claude.com/verify/e2c39cba1080d090201f908420817f07" target="_blank" rel="noopener noreferrer"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#d97757" stroke-width="3.2" stroke-linecap="round"><path d="M20 6v28M6 20h28M10 10l20 20M30 10 10 30M14 7.5l12 25M26 7.5l-12 25M7.5 14l25 12M7.5 26l25-12"/></g><circle cx="20" cy="20" r="4" fill="#fff"/></svg></span><span class="g-kind">Dec 2026 · Anthropic</span><strong>Claude API</strong><span class="g-desc">Tool use, RAG, MCP and agents</span><i>Verify ↗</i></a>
       <a class="g-card" href="https://www.udemy.com/certificate/UC-a2679225-9622-462d-a7d9-0be806ca043e/" target="_blank" rel="noopener noreferrer"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#ff3621" stroke-width="3" stroke-linejoin="round"><path d="M20 8 33 15 20 22 7 15Z" fill="#ff3621"/><path d="M7 20.5 20 27.5 33 20.5"/><path d="M7 26 20 33 33 26"/></g></svg></span><span class="g-kind">Nov 2026 · Udemy</span><strong>Databricks prep</strong><span class="g-desc">Spark SQL, PySpark, Delta Lake, Lakeflow</span><i>Verify ↗</i></a>
       <a class="g-card" href="https://www.udemy.com/certificate/UC-3bb00277-aadc-471a-bc36-e1c55f91fa7e/" target="_blank" rel="noopener noreferrer"><span class="badge"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 30 11.5 20 17 10 11.5Z" fill="#a435f0"/><path d="M12 17v8a8 8 0 0 0 16 0v-8" fill="none" stroke="#a435f0" stroke-width="4.2" stroke-linecap="round"/></svg></span><span class="g-kind">Nov 2026 · Udemy</span><strong>Python for ML</strong><span class="g-desc">Machine Learning &amp; Data Science Masterclass</span><i>Verify ↗</i></a>
@@ -645,7 +648,7 @@
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
-<script src="app.js?v=3.5" defer></script>
-<script type="module" src="portfolio-assistant.js?v=3.5"></script>
+<script src="app.js?v=3.7" defer></script>
+<script type="module" src="portfolio-assistant.js?v=3.7"></script>
 </body>
 </html>

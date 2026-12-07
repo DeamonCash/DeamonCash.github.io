@@ -28,24 +28,38 @@
   const rail = $('#exp-rail');
   const glow = rail?.querySelector('.timeline-glow');
   const roles = rail ? [...rail.querySelectorAll('.role')] : [];
-  const deepRole = rail?.querySelector('.company-small .role');
+  const timelines = rail ? [...rail.querySelectorAll('.timeline')] : [];
   function updateTimeline() {
     if (!rail || !roles.length) return;
     const box = rail.getBoundingClientRect();
+    const mid = r => r.top + r.height / 2 - box.top;
     const dots = roles.map(r => r.querySelector('.role-dot').getBoundingClientRect());
     const first = dots[0], lastDot = dots[dots.length - 1];
     const x = first.left + first.width / 2 - box.left;
-    const top = first.top + first.height / 2 - box.top;
-    const end = lastDot.top + lastDot.height / 2 - box.top;
+    const top = mid(first), end = mid(lastDot);
     rail.style.setProperty('--rail-x', x + 'px');
     rail.style.setProperty('--rail-top', top + 'px');
-    rail.style.setProperty('--rail-h', (end - top) + 'px');
+    // one line segment per company: cut between companies; a single-role company gets a line coming up from below
+    timelines.forEach(tl => {
+      const tb = tl.getBoundingClientRect();
+      const ds = [...tl.querySelectorAll('.role-dot')].map(d => d.getBoundingClientRect());
+      const t0 = ds[0].top + ds[0].height / 2 - tb.top;
+      const t1 = ds[ds.length - 1].top + ds[ds.length - 1].height / 2 - tb.top;
+      tl.style.setProperty('--seg-x', (ds[0].left + ds[0].width / 2 - tb.left) + 'px');
+      tl.style.setProperty('--seg-top', t0 + 'px');
+      tl.style.setProperty('--seg-h', ds.length > 1 ? (t1 - t0) + 'px' : '0px');
+    });
+    // the gap between companies, relative to the glow's top
+    const firstTl = timelines[0];
+    const fd = firstTl ? [...firstTl.querySelectorAll('.role-dot')].pop().getBoundingClientRect() : lastDot;
+    const gapStart = mid(fd) - top, gapEnd = end - top;
+    glow.style.setProperty('--gs', gapStart + 'px');
+    glow.style.setProperty('--ge', gapEnd + 'px');
     const target = innerHeight * 0.55 - box.top;
     const h = Math.max(0, Math.min(end - top, target - top));
     glow.style.setProperty('--glow', h + 'px');
-    roles.forEach((r, i) => r.classList.toggle('lit', dots[i].top + dots[i].height / 2 - box.top <= top + h + 1));
-    const deepStart = deepRole ? deepRole.closest('.company').getBoundingClientRect().top - box.top - 40 : Infinity;
-    rail.classList.toggle('deep', top + h > deepStart);
+    roles.forEach((r, i) => r.classList.toggle('lit', mid(dots[i]) <= top + h + 1));
+    rail.classList.toggle('in-gap', h > gapStart + 6 && h < gapEnd - 6);
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
@@ -94,6 +108,24 @@
       stage.style.setProperty('--mx', ((e.clientX / innerWidth - 0.5) * 14).toFixed(1) + 'px');
       stage.style.setProperty('--my', ((e.clientY / innerHeight - 0.5) * 10).toFixed(1) + 'px');
     }, { passive: true });
+  }
+
+  /* ---------- Optional hero loop: inactive until data-enabled="true" ---------- */
+  const loop = $('#hero-loop');
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (loop && stage && loop.dataset.enabled === 'true' && !reduced && !saveData) {
+    fetch(loop.dataset.src, { method: 'HEAD' }).then(r => {
+      if (!r.ok) return;
+      if (+r.headers.get('content-length') > 8 * 1024 * 1024) { console.warn('hero-loop.mp4 is over 8 MB, skipped'); return; }
+      loop.src = loop.dataset.src;
+      loop.addEventListener('canplay', () => {
+        stage.dataset.loop = loop.dataset.mode || 'background';
+        loop.classList.add('ready');
+        loop.play().catch(() => {});
+      }, { once: true });
+      loop.load();
+      new IntersectionObserver(([e]) => { e.isIntersecting ? loop.play().catch(() => {}) : loop.pause(); }).observe(loop);
+    }).catch(() => {});
   }
 
   /* ---------- Tools marquee: hover right → scrolls right, faster near the edge ---------- */
@@ -191,6 +223,26 @@
       if (open && matchMedia('(max-width: 1080px)').matches) setTimeout(() => card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'start', block: 'nearest' }), 60);
     });
   });
+
+  /* ---------- Certificates slider ---------- */
+  const slider = $('#cert-slider');
+  if (slider) {
+    const btns = $$('.slide-btn');
+    const sync = () => {
+      const max = slider.scrollWidth - slider.clientWidth - 2;
+      btns[0].disabled = slider.scrollLeft <= 2;
+      btns[1].disabled = slider.scrollLeft >= max;
+      slider.classList.toggle('at-end', slider.scrollLeft >= max);
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      const card = slider.querySelector('.g-card');
+      const step = card ? card.getBoundingClientRect().width + 12 : 260;
+      slider.scrollBy({ left: +b.dataset.slide * step * 2, behavior: reduced ? 'auto' : 'smooth' });
+    }));
+    slider.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
 
   /* ---------- Copy email ---------- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
