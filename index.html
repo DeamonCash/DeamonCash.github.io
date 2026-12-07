@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3.4">
-<link rel="stylesheet" href="credentials.css?v=3.4">
-<link rel="stylesheet" href="assistant.css?v=3.4">
+<link rel="stylesheet" href="style.css?v=3.5">
+<link rel="stylesheet" href="credentials.css?v=3.5">
+<link rel="stylesheet" href="assistant.css?v=3.5">
 <script>try{const t=localStorage.getItem('portfolio-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
@@ -27,9 +27,9 @@
     <span class="brand-name">Mehdi Alizadeh</span>
   </a>
   <nav class="nav" aria-label="Main">
+    <a href="#education">Education</a>
     <a href="#experience">Experience</a>
     <a href="#work">Work</a>
-    <a href="#education">Education</a>
     <a href="#resume">Resume</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -112,18 +112,43 @@
   </div>
 </section>
 
-<!-- ============ DEGREES & CERTIFICATES ============ -->
-<section class="glance" aria-labelledby="glance-title">
-  <h2 id="glance-title" class="sr-only">Degrees and certificates</h2>
+<!-- ============ EDUCATION & CERTIFICATES ============ -->
+<section class="section glance" id="education" aria-labelledby="edu-title">
+  <header class="section-head reveal">
+    <span class="index">01</span>
+    <h2 id="edu-title">Education</h2>
+    <p>Engineering, AI and data science across the U.S., France and Thailand. Tap a school for details — every credential opens in English.</p>
+  </header>
   <div class="glance-block reveal">
-    <div class="glance-head"><h3 class="mini-title">Degrees &amp; studies</h3><a href="#education">Education details ↓</a></div>
-    <div class="glance-row">
-      <button type="button" class="g-card" data-credential="esiea-attestation"><span class="badge badge-wide"><img src="assets/credentials/logo-esiea-blue.png" alt="" width="264" height="156"></span><span class="g-kind">2026 · Engineering degree</span><strong>ESIEA</strong><span class="g-desc">Master’s-level, AI &amp; Data Science, Finance</span><i>View ↗</i></button>
-      <button type="button" class="g-card" data-credential="kmutt-certificate"><span class="badge badge-tall"><img src="assets/credentials/logo-kmutt.png" alt="" width="108" height="152"></span><span class="g-kind">2024 · Exchange</span><strong>KMUTT</strong><span class="g-desc">AI exchange program, Thailand</span><i>View ↗</i></button>
-      <button type="button" class="g-card" data-credential="42-acceptance"><span class="badge badge-42"><b>42</b></span><span class="g-kind">2023 · Admission</span><strong>42 Paris</strong><span class="g-desc">Accepted after the Piscine</span><i>View ↗</i></button>
-      <button type="button" class="g-card" data-credential="efrei-diploma"><span class="badge"><img src="assets/credentials/logo-efrei-dome.png" alt="" width="84" height="90"></span><span class="g-kind">2023 · Bachelor</span><strong>EFREI</strong><span class="g-desc">Software Development &amp; Data</span><i>View ↗</i></button>
-      <button type="button" class="g-card" data-credential="san-jacinto-diploma"><span class="badge"><img src="assets/credentials/logo-sj-seal.png" alt="" width="176" height="196"></span><span class="g-kind">2022 · Associate degree</span><strong>San Jacinto</strong><span class="g-desc">Associate of Science, Engineering</span><i>View ↗</i></button>
+    <div class="glance-head"><h3 class="mini-title">Degrees &amp; studies</h3></div>
+    <div class="edu-row">
+      <article class="g-card edu-card">
+        <span class="badge badge-wide"><img src="assets/credentials/logo-esiea-blue.png" alt="" width="264" height="156"></span><span class="g-kind">2026 · Engineering degree</span><strong>ESIEA</strong><span class="g-desc">Master’s-level, AI &amp; Data Science, Finance</span>
+        <div class="edu-more"><div class="edu-more-in"><dl><dt>Degree</dt><dd>Master’s-level Engineering Degree, AI &amp; Data Science</dd><dt>Minor</dt><dd>Finance</dd><dt>Years</dt><dd>2023 — 2026</dd><dt>Where</dt><dd>Ivry-sur-Seine, France</dd></dl><div class="edu-proof"><button type="button" data-credential="esiea-attestation">Attestation</button></div><a class="rank" href="https://etudiant.lefigaro.fr/etudes/ecoles-ingenieurs/classement-informatique/" target="_blank" rel="noopener noreferrer">#5 in France · Le Figaro Étudiant ↗</a></div></div>
+        <button type="button" class="g-toggle" aria-expanded="false"><span>Details</span><b aria-hidden="true">+</b></button>
+      </article>
+      <article class="g-card edu-card">
+        <span class="badge badge-tall"><img src="assets/credentials/logo-kmutt.png" alt="" width="108" height="152"></span><span class="g-kind">2024 · Exchange</span><strong>KMUTT</strong><span class="g-desc">AI exchange program, Thailand</span>
+        <div class="edu-more"><div class="edu-more-in"><dl><dt>Program</dt><dd>AI exchange (ESIEA International Program)</dd><dt>Dates</dt><dd>May — July 2024</dd><dt>Where</dt><dd>Bangkok, Thailand</dd></dl><div class="edu-proof"><button type="button" data-credential="kmutt-certificate">Certificate</button></div><a class="rank" href="https://www.timeshighereducation.com/student/where-to-study/study-in-thailand?page=1" target="_blank" rel="noopener noreferrer">#3 in Thailand · Times Higher Education ↗</a></div></div>
+        <button type="button" class="g-toggle" aria-expanded="false"><span>Details</span><b aria-hidden="true">+</b></button>
+      </article>
+      <article class="g-card edu-card">
+        <span class="badge badge-42"><b>42</b></span><span class="g-kind">2023 · Admission</span><strong>42 Paris</strong><span class="g-desc">Accepted after the Piscine</span>
+        <div class="edu-more"><div class="edu-more-in"><dl><dt>Admission</dt><dd>Accepted after the intensive coding selection program (Piscine)</dd><dt>Year</dt><dd>2023</dd><dt>Where</dt><dd>Paris, France</dd></dl><div class="edu-proof"><button type="button" data-credential="42-acceptance">Acceptance</button></div><a class="rank" href="https://etudiant.lefigaro.fr/etudes/digital-com-journalisme/classement-digital-numerique/" target="_blank" rel="noopener noreferrer">#4 in France · Le Figaro Étudiant ↗</a></div></div>
+        <button type="button" class="g-toggle" aria-expanded="false"><span>Details</span><b aria-hidden="true">+</b></button>
+      </article>
+      <article class="g-card edu-card">
+        <span class="badge"><img src="assets/credentials/logo-efrei-dome.png" alt="" width="84" height="90"></span><span class="g-kind">2023 · Bachelor</span><strong>EFREI</strong><span class="g-desc">Software Development &amp; Data</span>
+        <div class="edu-more"><div class="edu-more-in"><dl><dt>Degree</dt><dd>Bachelor, Software Development &amp; Data (Bac+3, 180 ECTS)</dd><dt>Also</dt><dd>Professional title, Application Designer &amp; Developer (level 6)</dd><dt>Years</dt><dd>2022 — 2023</dd><dt>Where</dt><dd>Villejuif, France · Paris-Panthéon-Assas University affiliation</dd></dl><div class="edu-proof"><button type="button" data-credential="efrei-diploma">Diploma</button><button type="button" data-credential="efrei-rncp">Professional title</button></div><a class="rank" href="https://etudiant.lefigaro.fr/etudes/ecoles-ingenieurs/classement-informatique/" target="_blank" rel="noopener noreferrer">#6 in France · Le Figaro Étudiant ↗</a></div></div>
+        <button type="button" class="g-toggle" aria-expanded="false"><span>Details</span><b aria-hidden="true">+</b></button>
+      </article>
+      <article class="g-card edu-card">
+        <span class="badge"><img src="assets/credentials/logo-sj-seal.png" alt="" width="176" height="196"></span><span class="g-kind">2022 · Associate degree</span><strong>San Jacinto</strong><span class="g-desc">Associate of Science, Engineering</span>
+        <div class="edu-more"><div class="edu-more-in"><dl><dt>Degree</dt><dd>Associate of Science, Engineering</dd><dt>Years</dt><dd>2019 — 2022</dd><dt>Where</dt><dd>Houston, Texas</dd></dl><div class="edu-proof"><button type="button" data-credential="san-jacinto-diploma">Diploma</button></div></div></div>
+        <button type="button" class="g-toggle" aria-expanded="false"><span>Details</span><b aria-hidden="true">+</b></button>
+      </article>
     </div>
+    <p class="also">Also · <strong>French Baccalaureate</strong> (2017), science track, engineering sciences — Académie de Paris · <button type="button" data-credential="french-baccalaureate">View diploma ↗</button></p>
   </div>
   <div class="glance-block reveal">
     <div class="glance-head"><h3 class="mini-title">Certificates</h3></div>
@@ -140,7 +165,7 @@
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience" aria-labelledby="exp-title">
   <header class="section-head reveal">
-    <span class="index">01</span>
+    <span class="index">02</span>
     <h2 id="exp-title">Experience</h2>
     <p>Four years at Société Générale, growing from data quality to big data and AI engineering.</p>
   </header>
@@ -257,7 +282,7 @@
 <!-- ============ WORK ============ -->
 <section class="section" id="work" aria-labelledby="work-title">
   <header class="section-head reveal">
-    <span class="index">02</span>
+    <span class="index">03</span>
     <h2 id="work-title">Selected work</h2>
     <p>Personal projects I designed and built end to end — from raw data to something you can click.</p>
   </header>
@@ -352,65 +377,6 @@
       </button>
     </div>
   </div>
-</section>
-
-<!-- ============ EDUCATION ============ -->
-<section class="section" id="education" aria-labelledby="edu-title">
-  <header class="section-head reveal">
-    <span class="index">03</span>
-    <h2 id="edu-title">Education</h2>
-    <p>Engineering, AI and data science across France, Thailand and Texas. Every credential can be opened, in English.</p>
-  </header>
-
-  <div class="edu-grid">
-    <article class="edu reveal edu-lead">
-      <span class="edu-when">2023 — 2026</span>
-      <h3>ESIEA</h3>
-      <p class="edu-deg">Master’s-level Engineering Degree, AI &amp; Data Science</p>
-      <p class="edu-sub">Finance minor · Ivry-sur-Seine, France</p>
-      <div class="edu-proof"><button type="button" data-credential="esiea-attestation">Attestation</button></div>
-      <a class="rank" href="https://etudiant.lefigaro.fr/etudes/ecoles-ingenieurs/classement-informatique/" target="_blank" rel="noopener noreferrer">#5 in France · Le Figaro Étudiant</a>
-    </article>
-    <article class="edu reveal">
-      <span class="edu-when">2024</span>
-      <h3>KMUTT</h3>
-      <p class="edu-deg">AI exchange program</p>
-      <p class="edu-sub">Bangkok, Thailand · via ESIEA</p>
-      <div class="edu-proof"><button type="button" data-credential="kmutt-certificate">Certificate</button></div>
-      <a class="rank" href="https://www.timeshighereducation.com/student/where-to-study/study-in-thailand?page=1" target="_blank" rel="noopener noreferrer">#3 in Thailand · THE</a>
-    </article>
-    <article class="edu reveal">
-      <span class="edu-when">2023</span>
-      <h3>42 Paris</h3>
-      <p class="edu-deg">Accepted after the intensive coding selection program (Piscine)</p>
-      <p class="edu-sub">Paris, France</p>
-      <div class="edu-proof"><button type="button" data-credential="42-acceptance">Acceptance</button></div>
-      <a class="rank" href="https://etudiant.lefigaro.fr/etudes/digital-com-journalisme/classement-digital-numerique/" target="_blank" rel="noopener noreferrer">#4 in France · Le Figaro Étudiant</a>
-    </article>
-    <article class="edu reveal">
-      <span class="edu-when">2022 — 2023</span>
-      <h3>EFREI</h3>
-      <p class="edu-deg">Bachelor, Software Development &amp; Data</p>
-      <p class="edu-sub">Villejuif, France · Paris-Panthéon-Assas University affiliation</p>
-      <div class="edu-proof"><button type="button" data-credential="efrei-diploma">Diploma</button><button type="button" data-credential="efrei-rncp">Professional title</button></div>
-      <a class="rank" href="https://etudiant.lefigaro.fr/etudes/ecoles-ingenieurs/classement-informatique/" target="_blank" rel="noopener noreferrer">#6 in France · Le Figaro Étudiant</a>
-    </article>
-    <article class="edu reveal">
-      <span class="edu-when">2019 — 2022</span>
-      <h3>San Jacinto College</h3>
-      <p class="edu-deg">Associate of Science, Engineering</p>
-      <p class="edu-sub">Houston, Texas</p>
-      <div class="edu-proof"><button type="button" data-credential="san-jacinto-diploma">Diploma</button></div>
-    </article>
-    <article class="edu edu-mini reveal">
-      <span class="edu-when">2017</span>
-      <h3>French Baccalaureate</h3>
-      <p class="edu-deg">Science track, engineering sciences</p>
-      <p class="edu-sub">Académie de Paris</p>
-      <div class="edu-proof"><button type="button" data-credential="french-baccalaureate">Diploma</button></div>
-    </article>
-  </div>
-
 </section>
 
 <!-- ============ RESUME ============ -->
@@ -679,7 +645,7 @@
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
-<script src="app.js?v=3.4" defer></script>
-<script type="module" src="portfolio-assistant.js?v=3.4"></script>
+<script src="app.js?v=3.5" defer></script>
+<script type="module" src="portfolio-assistant.js?v=3.5"></script>
 </body>
 </html>

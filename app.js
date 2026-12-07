@@ -175,6 +175,23 @@
     m.addEventListener('click', e => { if (e.target === m) m.close(); });
   });
 
+  /* ---------- Education cards grow to show details ---------- */
+  const eduCards = $$('.edu-card');
+  const setOpen = (card, open) => {
+    card.classList.toggle('open', open);
+    const t = card.querySelector('.g-toggle');
+    t.setAttribute('aria-expanded', String(open));
+    t.querySelector('span').textContent = open ? 'Close' : 'Details';
+  };
+  eduCards.forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('[data-credential], a')) return;
+      const open = e.target.closest('.g-toggle') ? !card.classList.contains('open') : true;
+      eduCards.forEach(c => setOpen(c, c === card && open));
+      if (open && matchMedia('(max-width: 1080px)').matches) setTimeout(() => card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', inline: 'start', block: 'nearest' }), 60);
+    });
+  });
+
   /* ---------- Copy email ---------- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied ✓'; }
