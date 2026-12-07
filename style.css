@@ -562,3 +562,14 @@ a.tile:hover .tile-arrow { color: #fff; transform: translate(2px, -2px); }
 .badge img[src*="esiea-blue"], .degrees img[src*="esiea-blue"] { width: 100%; height: 100%; object-fit: cover; padding: 0; }
 .glance > *, .glance-row { min-width: 0; }
 html, body { overflow-x: clip; }
+
+/* logo badges follow each logo's shape */
+.badge { height: 52px; width: 52px; }
+.badge-wide { width: 88px; }
+.badge-wide img { width: 100% !important; height: 100% !important; object-fit: cover; }
+.badge-tall { width: 42px; }
+.badge-tall img { width: auto !important; height: 86% !important; max-width: 90%; object-fit: contain; }
+.degrees li { grid-template-columns: 52px 1fr; }
+.degrees img { width: 52px; height: 38px; }
+.degrees img[src*="esiea-blue"] { border-radius: 8px; }
+.degrees img[src*="efrei-dome"], .degrees img[src*="sj-seal"] { width: 38px; justify-self: center; }
