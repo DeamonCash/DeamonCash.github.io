@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3.7">
 <link rel="stylesheet" href="credentials.css?v=3.7">
-<link rel="stylesheet" href="assistant.css?v=3.7">
+<link rel="stylesheet" href="assistant.css?v=3.8">
 <script>try{const t=localStorage.getItem('portfolio-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
@@ -193,7 +193,7 @@
           <details class="more">
             <summary><span>Details &amp; projects</span><i aria-hidden="true"></i></summary>
             <div class="boxes">
-              <article class="box">
+              <article class="box" id="data-quality-ai">
                 <header><span>2026</span><h5>Data Quality &amp; AI prototype</h5></header>
                 <dl>
                   <dt>Pipeline</dt><dd>Rebuilt a <b>regulatory risk ETL pipeline</b> with <b>Databricks on AWS</b> and migrated it to <b>Lakeflow</b>. Cleaned, joined and enriched data with <b>PySpark</b> and <b>Delta Lake</b> across <b>Medallion layers</b>; checked completeness for <b>85 enriched fields</b>.</dd>
@@ -202,7 +202,7 @@
                 </dl>
                 <small>Public summary based on the 2026 engineering presentation · Development environment</small>
               </article>
-              <article class="box">
+              <article class="box" id="data-lineage">
                 <header><span>2025</span><h5>Big Data Engineering &amp; Data Lineage</h5></header>
                 <dl>
                   <dt>Distributed data</dt><dd>Built <b>Scala</b> and <b>Spark</b> transformations to filter risk data on <b>Hadoop</b> (Hive, HDFS, YARN) and developed internal <b>REST APIs</b> with <b>Play Framework</b>.</dd>
@@ -319,7 +319,7 @@
     </article>
 
     <!-- RoverWatch -->
-    <article class="case case-half reveal">
+    <article class="case case-half reveal" id="roverwatch">
       <a class="case-media rw-media" href="https://deamoncash.github.io/rover-watch-demo/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
         <img src="assets/roverwatch-current.jpg" alt="" width="1280" height="720" loading="lazy">
         <span class="media-tag">Mars series · 1</span>
@@ -338,7 +338,7 @@
     </article>
 
     <!-- Rover Lab -->
-    <article class="case case-half case-lab reveal">
+    <article class="case case-half case-lab reveal" id="rover-lab">
       <a class="case-media lab-media" href="rover-lab/" tabindex="-1" aria-hidden="true">
         <canvas id="lab-canvas" width="640" height="400"></canvas>
         <span class="media-tag">Mars series · 2</span>
@@ -359,7 +359,7 @@
     </article>
   </div>
 
-  <div class="academic reveal">
+  <div class="academic reveal" id="academic-projects">
     <h3 class="mini-title">Academic projects</h3>
     <div class="acad-grid">
       <button type="button" class="acad" data-project="posters">
@@ -649,6 +649,6 @@
 </dialog>
 
 <script src="app.js?v=3.7" defer></script>
-<script type="module" src="portfolio-assistant.js?v=3.7"></script>
+<script type="module" src="portfolio-assistant.js?v=3.8"></script>
 </body>
 </html>
