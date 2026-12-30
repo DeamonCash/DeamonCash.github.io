@@ -244,6 +244,20 @@
     sync();
   }
 
+  /* ---------- Anime episode: load YouTube only on click ---------- */
+  const animeMedia = $('#anime-media');
+  const playAnime = () => {
+    if (!animeMedia || animeMedia.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/QELtkW82TlY?autoplay=1&rel=0';
+    f.title = 'In My Place, Episode 1 — Think Carefully';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    animeMedia.replaceChildren(f);
+  };
+  $('#anime-play')?.addEventListener('click', playAnime);
+  $('[data-anime-play]')?.addEventListener('click', () => { playAnime(); animeMedia.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); });
+
   /* ---------- Copy email ---------- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied ✓'; }
